@@ -1,0 +1,40 @@
+{
+	"name": "@example/emdash-plugin-example-listing",
+	"version": "0.1.1",
+	"private": true,
+	"license": "MIT",
+	"files": [
+		"dist",
+		"emdash-plugin.jsonc"
+	],
+	"type": "module",
+	"main": "dist/index.mjs",
+	"exports": {
+		".": {
+			"import": "./dist/index.mjs",
+			"types": "./dist/index.d.mts"
+		},
+		"./sandbox": "./dist/plugin.mjs"
+	},
+	"scripts": {
+		"validate": "emdash-plugin validate",
+		"build": "emdash-plugin build",
+		"dev": "emdash-plugin dev",
+		"typecheck": "tsc --noEmit",
+		"test": "emdash-plugin validate && vitest run",
+		"bundle": "emdash-plugin bundle",
+		"embed-screenshot": "node scripts/embed-screenshot.mjs"
+	},
+	"dependencies": {
+		"@emdash-cms/blocks": "^1.4.0"
+	},
+	"devDependencies": {
+		"@emdash-cms/plugin-cli": "catalog:",
+		"@types/node": "catalog:",
+		"emdash": "catalog:",
+		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"emdash": ">=1.0.0"
+	}
+}
