@@ -21,7 +21,7 @@ export function createPlugin(options: ExamplePluginOptions = {}) {
 	return definePlugin({
 		id: "emdash-plugin-media-rotation",
 		version: "0.1.0",
-		capabilities: ["media:read", "content:read"],
+		capabilities: ["media:read", "content:read", "hooks.page-fragments:register"],
 		hooks: {
 			"plugin:install": async (_event, ctx) => {
 				if ((await ctx.settings.get<string>("string1")) === null) {
@@ -38,6 +38,11 @@ export function createPlugin(options: ExamplePluginOptions = {}) {
 				const string1 = (await ctx.settings.get<string>("string1")) ?? "100";
 				const string2 = (await ctx.settings.get<string>("string2")) ?? "";
 				const enabled = (await ctx.settings.get<boolean>("enabled")) ?? false;
+
+				if (enabled) {
+					return [{ kind: "html", html: `<div>${string2}</div>`, key: `key_${string2}` }];
+				}
+				return [{ kind: "html", html: `<div>${string1}</div>`, key: `key_${string1}` }];
 			},
 		},
 		admin: {
