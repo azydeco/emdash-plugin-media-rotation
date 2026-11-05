@@ -4,7 +4,7 @@
 	"description": "pnpm workspace for Azydeco EmDash example plugins",
 	"keywords": [],
 	"license": "MIT",
-	"author": "",
+	"author": "Nik Butler",
 	"type": "commonjs",
 	"main": "index.js",
 	"scripts": {

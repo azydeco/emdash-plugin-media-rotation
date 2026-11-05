@@ -9,19 +9,22 @@ export function examplePlugin(
 	options: ExamplePluginOptions = {},
 ): PluginDescriptor<ExamplePluginOptions> {
 	return {
-		id: "emdash-plugin-native-example",
+		id: "emdash-plugin-media-rotation",
 		version: "0.1.0",
 		format: "native",
-		entrypoint: "@azydeco/emdash-plugin-native-example",
+		entrypoint: "@azydeco/emdash-plugin-media-rotation",
 		options,
 	};
 }
 
 export function createPlugin(options: ExamplePluginOptions = {}) {
 	return definePlugin({
-		id: "emdash-plugin-native-example",
+		id: "emdash-plugin-media-rotation",
 		version: "0.1.0",
-		capabilities: ["content:read"],
+		capabilities: [
+			'media:read',
+			'content:read',
+		],
 		hooks: {
 			"content:afterSave": async (event, ctx) => {
 				if (!event.isNew && options.logUpdates === false) return;

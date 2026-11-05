@@ -13,7 +13,7 @@
 	"dependencies": {
 		"@astrojs/node": "^11.1.5",
 		"@astrojs/react": "^7.0.0",
-		"@azydeco/emdash-plugin-native-example": "workspace:*",
+		"@azydeco/emdash-plugin-media-rotation": "workspace:*",
 		"@emdash-cms/sandbox-workerd": "catalog:",
 		"@example/emdash-plugin-example-listing": "workspace:*",
 		"astro": "catalog:",
