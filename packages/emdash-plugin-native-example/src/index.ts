@@ -23,14 +23,21 @@ export function createPlugin(options: ExamplePluginOptions = {}) {
 		version: "0.1.0",
 		capabilities: ["media:read", "content:read"],
 		hooks: {
-			"content:afterSave": async (event, ctx) => {
-				if (!event.isNew && options.logUpdates === false) return;
-
-				ctx.log.info("Content saved", {
-					collection: event.collection,
-					contentId: event.content.id,
-					isNew: event.isNew,
-				});
+			"plugin:install": async (_event, ctx) => {
+				if ((await ctx.settings.get<string>("string1")) === null) {
+					await ctx.settings.set("string1", "");
+				}
+				if ((await ctx.settings.get<string>("string2")) === null) {
+					await ctx.settings.set("string2", "");
+				}
+				if ((await ctx.settings.get<boolean>("enabled")) === null) {
+					await ctx.settings.set("enabled", false);
+				}
+			},
+			"page:fragments": async (event, ctx) => {
+				const string1 = (await ctx.settings.get<string>("string1")) ?? "100";
+				const string2 = (await ctx.settings.get<string>("string2")) ?? "";
+				const enabled = (await ctx.settings.get<boolean>("enabled")) ?? false;
 			},
 		},
 		admin: {
