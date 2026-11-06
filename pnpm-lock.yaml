@@ -64,7 +64,7 @@ importers:
         version: 7.1.2(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(yaml@2.9.1)
       '@azydeco/emdash-plugin-media-rotation':
         specifier: workspace:*
-        version: link:../../packages/emdash-plugin-native-example
+        version: link:../../packages/emdash-plugin-media-rotation
       '@emdash-cms/cloudflare':
         specifier: 'catalog:'
         version: 1.4.0(e12a24dd41c929302c98deb24544316c)
@@ -104,7 +104,7 @@ importers:
         version: 7.1.2(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(yaml@2.9.1)
       '@azydeco/emdash-plugin-media-rotation':
         specifier: workspace:*
-        version: link:../../packages/emdash-plugin-native-example
+        version: link:../../packages/emdash-plugin-media-rotation
       '@emdash-cms/sandbox-workerd':
         specifier: 'catalog:'
         version: 0.9.6(@astrojs/react@7.1.2(@types/node@26.6.6)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(yaml@2.9.1))(@atcute/cbor@2.3.8(@atcute/cid@2.5.0))(@atcute/cid@2.5.0)(@atcute/identity@2.0.2(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@floating-ui/dom@1.8.0)(@tiptap/extensions@3.32.2(@tiptap/core@3.32.2(@tiptap/pm@3.32.2))(@tiptap/pm@3.32.2))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(astro@7.4.5(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1))(echarts@6.1.0)(kysely@0.29.8)(prosemirror-model@1.25.12)(prosemirror-state@1.4.4)(prosemirror-view@1.42.9)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3)(workerd@1.20261102.1)
@@ -128,7 +128,7 @@ importers:
         specifier: ^0.9.10
         version: 0.9.12(@emnapi/runtime@1.11.3)(prettier-plugin-astro@1.1.2(prettier@3.9.9))(prettier@3.9.9)(typescript@6.0.3)
 
-  packages/emdash-plugin-native-example:
+  packages/emdash-plugin-media-rotation:
     devDependencies:
       '@emdash-cms/plugin-cli':
         specifier: 'catalog:'
@@ -5228,8 +5228,8 @@ snapshots:
 
   '@babel/generator@8.0.0-rc.2':
     dependencies:
-      '@babel/parser': 8.0.0-rc.2
-      '@babel/types': 8.0.0-rc.2
+      '@babel/parser': 8.1.0
+      '@babel/types': 8.1.0
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
       '@types/jsesc': 2.5.1
@@ -5251,7 +5251,7 @@ snapshots:
 
   '@babel/parser@8.0.0-rc.2':
     dependencies:
-      '@babel/types': 8.0.0-rc.2
+      '@babel/types': 8.1.0
 
   '@babel/parser@8.1.0':
     dependencies:
@@ -5269,7 +5269,7 @@ snapshots:
   '@babel/types@8.0.0-rc.2':
     dependencies:
       '@babel/helper-string-parser': 8.0.8
-      '@babel/helper-validator-identifier': 8.0.0-rc.2
+      '@babel/helper-validator-identifier': 8.0.6
 
   '@babel/types@8.1.0':
     dependencies:

@@ -40,9 +40,23 @@ export function createPlugin(options: ExamplePluginOptions = {}) {
 				const enabled = (await ctx.settings.get<boolean>("enabled")) ?? false;
 
 				if (enabled) {
-					return [{ kind: "html", html: `<div>${string2}</div>`, key: `key_${string2}` }];
+					return [
+						{
+							kind: "html",
+							placement: "body:start",
+							html: `<div>${string2}</div>`,
+							key: `key_${string2}`,
+						},
+					];
 				}
-				return [{ kind: "html", html: `<div>${string1}</div>`, key: `key_${string1}` }];
+				return [
+					{
+						kind: "html",
+						placement: "body:start",
+						html: `<div>${string1}</div>`,
+						key: `key_${string1}`,
+					},
+				];
 			},
 		},
 		admin: {
