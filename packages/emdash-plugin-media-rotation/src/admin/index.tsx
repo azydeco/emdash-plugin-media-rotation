@@ -110,6 +110,7 @@ export function RulesPage() {
 																...rule.schedule,
 																startDate: new Date(e.target.value).toISOString(),
 															},
+															updatedAt: new Date().toISOString(),
 														}
 													: rule,
 											);
@@ -130,6 +131,7 @@ export function RulesPage() {
 																...rule.schedule,
 																endDate: new Date(e.target.value).toISOString(),
 															},
+															updatedAt: new Date().toISOString(),
 														}
 													: rule,
 											);
