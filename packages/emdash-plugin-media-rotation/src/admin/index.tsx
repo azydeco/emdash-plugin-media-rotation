@@ -1,8 +1,9 @@
 import type { PluginAdminExports } from "emdash";
+import { apiFetch } from "emdash/plugin-utils";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
-
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
 import { MediaRotationRule } from "../types";
 
 export function RulesPage() {
@@ -34,30 +35,60 @@ export function RulesPage() {
 		setRules([...(rules ?? []), newRule]);
 	}
 
+	async function saveRules() {
+		try {
+			const response = await apiFetch(
+				"/_emdash/api/plugins/emdash-plugin-media-rotation/save-rules",
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ rules }),
+				},
+			);
+			if (response.ok) {
+				console.log(await response.json());
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	}
+
 	return (
 		<section className="space-y-4">
 			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
-			<Button
-				className="hover:cursor-pointer"
-				onClick={() => {
-					addRule();
-				}}
-			>
-				Add a new rule
-			</Button>
+			<div className="flex gap-4">
+				<Button
+					className="hover:cursor-pointer"
+					onClick={() => {
+						addRule();
+					}}
+				>
+					Add a new rule
+				</Button>
+				<Button className="hover:cursor-pointer" onClick={() => saveRules()}>
+					Save
+				</Button>
+			</div>
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
-					<div key={i.id} className="border p-4">
-						<div>Priority</div>
-						<div>From</div>
-						<input />
-						<div>String to be searched for and replaced</div>
-						<div>To</div>
-						<input />
-						<div>Target</div>
-						<input />
-						<div>Enabled</div>
+					<div key={i.id} className="border flex gap-4 p-4">
+						<div>Priority {i.priority}</div>
+						<div className="flex flex-col gap-4">
+							<div className="flex gap-4">
+								{/* Date inputs */}
+								<div>From</div>
+								<Input placeholder="ISO 8601 string in UTC" />
+								<div>To</div>
+								<Input placeholder="ISO 8601 string in UTC" />
+							</div>
+							<div className="flex gap-4">
+								<div>Target</div>
+								{/* Emdash Media Library or site path/URL */}
+								<Input />
+							</div>
+							<div>Enabled</div>
+						</div>
 					</div>
 				))}
 		</section>
