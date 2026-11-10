@@ -88,24 +88,30 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 				];
 			},
 		},
+		routes: {
+			"save-rules": {
+				methods: ["POST"],
+				request: { body: "json" },
+				handler: async (ctx) => {
+					if (ctx.input && ctx.input.rules) {
+						const rules = ctx.input.rules;
+						await ctx.settings.set("rules", ctx.input.rules);
+						return { saved: rules };
+					}
+					return { saved: false };
+				},
+			},
+			"get-rules": {
+				methods: ["GET"],
+				handler: async (ctx) => {
+					const rules = (await ctx.settings.get("rules")) ?? [];
+					return { savedRules: rules };
+				},
+			},
+		},
 		admin: {
 			entry: "@azydeco/emdash-plugin-media-rotation/admin",
 			pages: [{ path: "/rules", label: "Media Rotation Rules", icon: "image" }],
-			// settingsSchema: {
-			// 	string1: {
-			// 		type: "string",
-			// 		label: "String 1",
-			// 		description: "String to be searched for and replaced",
-			// 	},
-			// 	string2: {
-			// 		type: "string",
-			// 		label: "String 2",
-			// 	},
-			// 	enabled: {
-			// 		type: "boolean",
-			// 		label: "Swap strings",
-			// 		default: true,
-			// 	},
 		},
 	});
 }

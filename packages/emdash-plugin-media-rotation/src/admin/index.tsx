@@ -1,6 +1,6 @@
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -8,6 +8,25 @@ import { MediaRotationRule } from "../types";
 
 export function RulesPage() {
 	const [rules, setRules] = useState<MediaRotationRule[]>([]);
+
+	const load = useCallback(async () => {
+		try {
+			const response = await apiFetch(
+				"/_emdash/api/plugins/emdash-plugin-media-rotation/get-rules",
+			);
+			if (response.ok) {
+				const result = await response.json();
+				const savedRules = result.data.savedRules;
+				setRules(savedRules);
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	}, []);
+
+	useEffect(() => {
+		void load();
+	}, [load]);
 
 	function addRule() {
 		const newRule: MediaRotationRule = {
