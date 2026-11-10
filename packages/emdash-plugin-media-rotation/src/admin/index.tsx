@@ -2,8 +2,6 @@ import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
 import { useCallback, useEffect, useState } from "react";
 
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
 import { MediaRotationRule } from "../types";
 
 export function RulesPage() {
@@ -76,17 +74,17 @@ export function RulesPage() {
 		<section className="space-y-4">
 			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
 			<div className="flex gap-4">
-				<Button
+				<button
 					className="hover:cursor-pointer"
 					onClick={() => {
 						addRule();
 					}}
 				>
 					Add a new rule
-				</Button>
-				<Button className="hover:cursor-pointer" onClick={() => saveRules()}>
+				</button>
+				<button className="hover:cursor-pointer" onClick={() => saveRules()}>
 					Save
-				</Button>
+				</button>
 			</div>
 			{rules &&
 				rules.length > 0 &&
@@ -97,14 +95,14 @@ export function RulesPage() {
 							<div className="flex gap-4">
 								{/* Date inputs */}
 								<div>From</div>
-								<Input placeholder="ISO 8601 string in UTC" />
+								<input className="border" />
 								<div>To</div>
-								<Input placeholder="ISO 8601 string in UTC" />
+								<input className="border" />
 							</div>
 							<div className="flex gap-4">
 								<div>Target</div>
 								{/* Emdash Media Library or site path/URL */}
-								<Input />
+								<input className="border" />
 							</div>
 							<div>Enabled</div>
 						</div>
