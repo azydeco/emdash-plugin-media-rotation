@@ -15,6 +15,7 @@ export function RulesPage() {
 			if (response.ok) {
 				const result = await response.json();
 				const savedRules = result.data.savedRules;
+				console.log(savedRules);
 				setRules(savedRules);
 			}
 		} catch (e) {
@@ -89,24 +90,62 @@ export function RulesPage() {
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
-					<div key={i.id} className="border flex gap-4 p-4">
-						<div>Priority {i.priority}</div>
-						<div className="flex flex-col gap-4">
-							<div className="flex gap-4">
-								{/* Date inputs */}
-								<div>From</div>
-								<input className="border" />
-								<div>To</div>
-								<input className="border" />
+					<form key={i.id}>
+						<div className="border flex gap-4 p-4">
+							<div>Priority {i.priority}</div>
+							<div className="flex flex-col gap-4">
+								<div className="flex gap-4">
+									{/* Date inputs */}
+									<div>From</div>
+									<input
+										className="border"
+										type="datetime-local"
+										value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															schedule: {
+																...rule.schedule,
+																startDate: new Date(e.target.value).toISOString(),
+															},
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+									<div>To</div>
+									<input
+										className="border"
+										type="datetime-local"
+										value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															schedule: {
+																...rule.schedule,
+																endDate: new Date(e.target.value).toISOString(),
+															},
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex gap-4">
+									<div>Target</div>
+									{/* Emdash Media Library or site path/URL */}
+									<input className="border" />
+								</div>
+								<div>Enabled</div>
 							</div>
-							<div className="flex gap-4">
-								<div>Target</div>
-								{/* Emdash Media Library or site path/URL */}
-								<input className="border" />
-							</div>
-							<div>Enabled</div>
 						</div>
-					</div>
+					</form>
 				))}
 		</section>
 	);

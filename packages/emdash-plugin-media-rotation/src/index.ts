@@ -64,20 +64,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 				}
 			},
 			"page:fragments": async (event, ctx) => {
-				const string1 = (await ctx.settings.get<string>("string1")) ?? "";
-				const string2 = (await ctx.settings.get<string>("string2")) ?? "";
-				const enabled = (await ctx.settings.get<boolean>("enabled")) ?? false;
-
-				if (enabled) {
-					return [
-						{
-							kind: "html",
-							placement: "body:start",
-							html: `<div>${string2}</div>`,
-							key: `key_${string2}`,
-						},
-					];
-				}
+				const string1 = (await ctx.settings.get<string>("rules")) ?? "";
 				return [
 					{
 						kind: "html",
