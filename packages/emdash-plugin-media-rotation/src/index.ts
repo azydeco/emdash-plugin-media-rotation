@@ -41,7 +41,8 @@ function determinePriority(rule1: MediaRotationRule, rule2: MediaRotationRule) {
 		const moreRecentRule = new Date(rule1.updatedAt) > new Date(rule2.updatedAt) ? rule1 : rule2;
 		return moreRecentRule;
 	}
-	return rule1;
+
+	return new Date(rule1.createdAt) > new Date(rule2.createdAt) ? rule1 : rule2;
 }
 
 export function createPlugin(options: ExamplePluginOptions = {}) {
