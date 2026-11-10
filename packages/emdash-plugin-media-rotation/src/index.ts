@@ -15,6 +15,7 @@ export function examplePlugin(
 		version: "0.1.0",
 		format: "native",
 		entrypoint: "@azydeco/emdash-plugin-media-rotation",
+		adminEntry: "@azydeco/emdash-plugin-media-rotation/admin",
 		options,
 	};
 }
@@ -45,7 +46,7 @@ function determinePriority(rule1: MediaRotationRule, rule2: MediaRotationRule) {
 	return new Date(rule1.createdAt) > new Date(rule2.createdAt) ? rule1 : rule2;
 }
 
-export function createPlugin(options: ExamplePluginOptions = {}) {
+export function createPlugin(_options: ExamplePluginOptions = {}) {
 	return definePlugin({
 		id: "emdash-plugin-media-rotation",
 		version: "0.1.0",
@@ -88,22 +89,23 @@ export function createPlugin(options: ExamplePluginOptions = {}) {
 			},
 		},
 		admin: {
-			settingsSchema: {
-				string1: {
-					type: "string",
-					label: "String 1",
-					description: "String to be searched for and replaced",
-				},
-				string2: {
-					type: "string",
-					label: "String 2",
-				},
-				enabled: {
-					type: "boolean",
-					label: "Swap strings",
-					default: true,
-				},
-			},
+			entry: "@azydeco/emdash-plugin-media-rotation/admin",
+			pages: [{ path: "/rules", label: "Media Rotation Rules", icon: "image" }],
+			// settingsSchema: {
+			// 	string1: {
+			// 		type: "string",
+			// 		label: "String 1",
+			// 		description: "String to be searched for and replaced",
+			// 	},
+			// 	string2: {
+			// 		type: "string",
+			// 		label: "String 2",
+			// 	},
+			// 	enabled: {
+			// 		type: "boolean",
+			// 		label: "Swap strings",
+			// 		default: true,
+			// 	},
 		},
 	});
 }
