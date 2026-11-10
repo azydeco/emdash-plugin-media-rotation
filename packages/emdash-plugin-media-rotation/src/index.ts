@@ -1,6 +1,8 @@
 import { definePlugin } from "emdash";
 import type { PluginDescriptor } from "emdash";
 
+import { MediaRotationRule } from "./types";
+
 export interface ExamplePluginOptions {
 	logUpdates?: boolean;
 }
@@ -15,6 +17,31 @@ export function examplePlugin(
 		entrypoint: "@azydeco/emdash-plugin-media-rotation",
 		options,
 	};
+}
+
+function determinePriority(rule1: MediaRotationRule, rule2: MediaRotationRule) {
+	// When multiple rules overlap for the same target asset during a single execution window:
+	// Priority Score: The rule with the highest numerical priority value is selected.
+	// Specific Date Range: If priorities are identical, non-recurring (fixed date range) rules take precedence over annual recurring rules.
+	// Creation Order: If priority and recurrence match, the most recently updated rule takes precedence.
+	const priority1 = rule1.priority;
+	const priority2 = rule2.priority;
+
+	if (priority1 !== priority2) {
+		const higherPriorityRule = priority1 > priority2 ? rule1 : rule2;
+		return higherPriorityRule;
+	}
+
+	if (rule1.schedule.recurrence !== rule2.schedule.recurrence) {
+		const nonRecurringRule = rule1.schedule.recurrence === "none" ? rule1 : rule2;
+		return nonRecurringRule;
+	}
+
+	if (rule1.updatedAt !== rule2.updatedAt) {
+		const moreRecentRule = new Date(rule1.updatedAt) > new Date(rule2.updatedAt) ? rule1 : rule2;
+		return moreRecentRule;
+	}
+	return rule1;
 }
 
 export function createPlugin(options: ExamplePluginOptions = {}) {
