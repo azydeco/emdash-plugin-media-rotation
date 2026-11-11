@@ -92,7 +92,26 @@ export function RulesPage() {
 				rules.map((i) => (
 					<form key={i.id}>
 						<div className="border flex gap-4 p-4">
-							<div>Priority {i.priority}</div>
+							<div className="flex flex-col gap-4">
+								<div>Priority</div>
+								<input
+									className="border"
+									type="number"
+									value={i.priority}
+									onChange={(e) => {
+										const newRules = rules.map((rule) =>
+											rule.id === i.id
+												? {
+														...rule,
+														priority: e.target.valueAsNumber,
+														updatedAt: new Date().toISOString(),
+													}
+												: rule,
+										);
+										setRules(newRules);
+									}}
+								/>
+							</div>
 							<div className="flex flex-col gap-4">
 								<div className="flex gap-4">
 									{/* Date inputs */}
@@ -144,23 +163,25 @@ export function RulesPage() {
 									{/* Emdash Media Library or site path/URL */}
 									<input className="border" />
 								</div>
-								<div>Enabled</div>
-								<input
-									type="checkbox"
-									checked={i.enabled}
-									onChange={(e) => {
-										const newRules = rules.map((rule) =>
-											rule.id === i.id
-												? {
-														...rule,
-														enabled: e.target.checked,
-														updatedAt: new Date().toISOString(),
-													}
-												: rule,
-										);
-										setRules(newRules);
-									}}
-								/>
+								<div className="flex gap-4">
+									<div>Enabled</div>
+									<input
+										type="checkbox"
+										checked={i.enabled}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															enabled: e.target.checked,
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
 							</div>
 						</div>
 					</form>
