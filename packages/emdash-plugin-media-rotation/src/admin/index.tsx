@@ -161,7 +161,45 @@ export function RulesPage() {
 								<div className="flex gap-4">
 									<div>Target</div>
 									{/* Emdash Media Library or site path/URL */}
-									<input className="border" />
+									<input
+										className="border"
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															targetMedia: {
+																...rule.targetMedia,
+																url: e.target.value,
+															},
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex gap-4">
+									<div>Replacement URL</div>
+									<input
+										className="border"
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															replacementMedia: {
+																...rule.replacementMedia,
+																url: e.target.value,
+															},
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
 								</div>
 								<div className="flex gap-4">
 									<div>Enabled</div>
