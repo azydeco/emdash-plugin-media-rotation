@@ -163,6 +163,7 @@ export function RulesPage() {
 									{/* Emdash Media Library or site path/URL */}
 									<input
 										className="border"
+										defaultValue={i.targetMedia.url}
 										onChange={(e) => {
 											const newRules = rules.map((rule) =>
 												rule.id === i.id
@@ -184,6 +185,7 @@ export function RulesPage() {
 									<div>Replacement URL</div>
 									<input
 										className="border"
+										defaultValue={i.replacementMedia.url}
 										onChange={(e) => {
 											const newRules = rules.map((rule) =>
 												rule.id === i.id
