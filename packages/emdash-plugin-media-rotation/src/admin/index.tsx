@@ -220,6 +220,17 @@ export function RulesPage() {
 										}}
 									/>
 								</div>
+								<div className="flex gap-4">
+									<button
+										className="hover:cursor-pointer"
+										onClick={() => {
+											const newRules = rules.filter((rule) => rule.id !== i.id);
+											setRules(newRules);
+										}}
+									>
+										Remove Rule
+									</button>
+								</div>
 							</div>
 						</div>
 					</form>
