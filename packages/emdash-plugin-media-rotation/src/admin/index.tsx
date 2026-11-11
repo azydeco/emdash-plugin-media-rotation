@@ -145,6 +145,22 @@ export function RulesPage() {
 									<input className="border" />
 								</div>
 								<div>Enabled</div>
+								<input
+									type="checkbox"
+									checked={i.enabled}
+									onChange={(e) => {
+										const newRules = rules.map((rule) =>
+											rule.id === i.id
+												? {
+														...rule,
+														enabled: e.target.checked,
+														updatedAt: new Date().toISOString(),
+													}
+												: rule,
+										);
+										setRules(newRules);
+									}}
+								/>
 							</div>
 						</div>
 					</form>
