@@ -90,152 +90,157 @@ export function RulesPage() {
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
-					<form key={i.id}>
-						<div className="border flex gap-4 p-4">
-							<div className="flex flex-col gap-4">
-								<div>Priority</div>
-								<input
-									className="border"
-									type="number"
-									value={i.priority}
-									onChange={(e) => {
-										const newRules = rules.map((rule) =>
-											rule.id === i.id
-												? {
-														...rule,
-														priority: e.target.valueAsNumber,
-														updatedAt: new Date().toISOString(),
-													}
-												: rule,
-										);
-										setRules(newRules);
-									}}
-								/>
+					<>
+						{i.targetMedia.url === i.replacementMedia.url && (
+							<div>Your target and replacement URLs are the same</div>
+						)}
+						<form key={i.id}>
+							<div className="border flex gap-4 p-4">
+								<div className="flex flex-col gap-4">
+									<div>Priority</div>
+									<input
+										className="border"
+										type="number"
+										value={i.priority}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															priority: e.target.valueAsNumber,
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex flex-col gap-4">
+									<div className="flex gap-4">
+										{/* Date inputs */}
+										<div>From</div>
+										<input
+											className="border"
+											type="datetime-local"
+											value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
+											onChange={(e) => {
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																schedule: {
+																	...rule.schedule,
+																	startDate: new Date(e.target.value).toISOString(),
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+										<div>To</div>
+										<input
+											className="border"
+											type="datetime-local"
+											value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+											onChange={(e) => {
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																schedule: {
+																	...rule.schedule,
+																	endDate: new Date(e.target.value).toISOString(),
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<div>Target</div>
+										{/* Emdash Media Library or site path/URL */}
+										<input
+											className="border"
+											defaultValue={i.targetMedia.url}
+											onChange={(e) => {
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																targetMedia: {
+																	...rule.targetMedia,
+																	url: e.target.value,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<div>Replacement URL</div>
+										<input
+											className="border"
+											defaultValue={i.replacementMedia.url}
+											onChange={(e) => {
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																replacementMedia: {
+																	...rule.replacementMedia,
+																	url: e.target.value,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<div>Enabled</div>
+										<input
+											type="checkbox"
+											checked={i.enabled}
+											onChange={(e) => {
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																enabled: e.target.checked,
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<button
+											className="hover:cursor-pointer"
+											onClick={() => {
+												const newRules = rules.filter((rule) => rule.id !== i.id);
+												setRules(newRules);
+											}}
+										>
+											Remove Rule
+										</button>
+									</div>
+								</div>
 							</div>
-							<div className="flex flex-col gap-4">
-								<div className="flex gap-4">
-									{/* Date inputs */}
-									<div>From</div>
-									<input
-										className="border"
-										type="datetime-local"
-										value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															schedule: {
-																...rule.schedule,
-																startDate: new Date(e.target.value).toISOString(),
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-									<div>To</div>
-									<input
-										className="border"
-										type="datetime-local"
-										value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															schedule: {
-																...rule.schedule,
-																endDate: new Date(e.target.value).toISOString(),
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<div>Target</div>
-									{/* Emdash Media Library or site path/URL */}
-									<input
-										className="border"
-										defaultValue={i.targetMedia.url}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															targetMedia: {
-																...rule.targetMedia,
-																url: e.target.value,
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<div>Replacement URL</div>
-									<input
-										className="border"
-										defaultValue={i.replacementMedia.url}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															replacementMedia: {
-																...rule.replacementMedia,
-																url: e.target.value,
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<div>Enabled</div>
-									<input
-										type="checkbox"
-										checked={i.enabled}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															enabled: e.target.checked,
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<button
-										className="hover:cursor-pointer"
-										onClick={() => {
-											const newRules = rules.filter((rule) => rule.id !== i.id);
-											setRules(newRules);
-										}}
-									>
-										Remove Rule
-									</button>
-								</div>
-							</div>
-						</div>
-					</form>
+						</form>
+					</>
 				))}
 		</section>
 	);
