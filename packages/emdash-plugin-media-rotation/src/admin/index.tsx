@@ -6,6 +6,7 @@ import { MediaRotationRule } from "../types";
 
 export function RulesPage() {
 	const [rules, setRules] = useState<MediaRotationRule[]>([]);
+	const [unsavedRules, setUnsavedRules] = useState<boolean>(false);
 
 	const load = useCallback(async () => {
 		try {
@@ -65,6 +66,7 @@ export function RulesPage() {
 			);
 			if (response.ok) {
 				console.log(await response.json());
+				setUnsavedRules(false);
 			}
 		} catch (e) {
 			console.log(e);
@@ -87,6 +89,7 @@ export function RulesPage() {
 					Save
 				</button>
 			</div>
+			{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
@@ -103,6 +106,7 @@ export function RulesPage() {
 										type="number"
 										value={i.priority}
 										onChange={(e) => {
+											setUnsavedRules(true);
 											const newRules = rules.map((rule) =>
 												rule.id === i.id
 													? {
@@ -125,6 +129,7 @@ export function RulesPage() {
 											type="datetime-local"
 											value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
 											onChange={(e) => {
+												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
 													rule.id === i.id
 														? {
@@ -146,6 +151,7 @@ export function RulesPage() {
 											type="datetime-local"
 											value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
 											onChange={(e) => {
+												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
 													rule.id === i.id
 														? {
@@ -169,6 +175,7 @@ export function RulesPage() {
 											className="border"
 											defaultValue={i.targetMedia.url}
 											onChange={(e) => {
+												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
 													rule.id === i.id
 														? {
@@ -191,6 +198,7 @@ export function RulesPage() {
 											className="border"
 											defaultValue={i.replacementMedia.url}
 											onChange={(e) => {
+												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
 													rule.id === i.id
 														? {
@@ -213,6 +221,7 @@ export function RulesPage() {
 											type="checkbox"
 											checked={i.enabled}
 											onChange={(e) => {
+												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
 													rule.id === i.id
 														? {
@@ -230,6 +239,7 @@ export function RulesPage() {
 										<button
 											className="hover:cursor-pointer"
 											onClick={() => {
+												setUnsavedRules(true);
 												const newRules = rules.filter((rule) => rule.id !== i.id);
 												setRules(newRules);
 											}}
