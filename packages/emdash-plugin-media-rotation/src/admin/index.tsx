@@ -7,6 +7,7 @@ import { MediaRotationRule } from "../types";
 export function RulesPage() {
 	const [rules, setRules] = useState<MediaRotationRule[]>([]);
 	const [unsavedRules, setUnsavedRules] = useState<boolean>(false);
+	const [sortDirection, setSortDirection] = useState<"asc" | "desc" | "none">("none");
 
 	const load = useCallback(async () => {
 		try {
@@ -73,6 +74,8 @@ export function RulesPage() {
 		}
 	}
 
+	function pickMedia() {}
+
 	return (
 		<section className="space-y-4">
 			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
@@ -90,6 +93,35 @@ export function RulesPage() {
 				</button>
 			</div>
 			{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
+			<div className="flex gap-4">
+				<div>Sort by priority</div>
+				<select
+					value={sortDirection}
+					onChange={(e) => {
+						if (
+							e.target.value === "asc" ||
+							e.target.value === "desc" ||
+							e.target.value === "none"
+						) {
+							setSortDirection(e.target.value);
+							if (
+								typeof e.target.value === "string" ||
+								e.target.value === "asc" ||
+								e.target.value === "desc"
+							) {
+								const sortedRules = [...rules].sort((a, b) =>
+									e.target.value === "asc" ? a.priority - b.priority : b.priority - a.priority,
+								);
+								setRules(sortedRules);
+							}
+						}
+					}}
+				>
+					<option value="none">None</option>
+					<option value="asc">Ascending</option>
+					<option value="desc">Descending</option>
+				</select>
+			</div>
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
@@ -214,6 +246,13 @@ export function RulesPage() {
 												setRules(newRules);
 											}}
 										/>
+										<button
+											onClick={() => {
+												pickMedia();
+											}}
+										>
+											Pick from media library
+										</button>
 									</div>
 									<div className="flex gap-4">
 										<div>Enabled</div>
