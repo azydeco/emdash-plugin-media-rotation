@@ -1,0 +1,60 @@
+{
+	"name": "@azydeco/emdash-plugin-media-rotation",
+	"version": "0.1.0",
+	"description": "Dynamic media schedule replacement plugin for Emdash CMS",
+	"keywords": [
+		"astro",
+		"cms",
+		"emdash",
+		"emdash-plugin",
+		"media",
+		"rotation",
+		"schedule"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/azydeco/emdash-plugin-shell.git",
+		"directory": "packages/emdash-plugin-native-example"
+	},
+	"files": [
+		"CHANGELOG.md",
+		"src"
+	],
+	"type": "module",
+	"main": "./dist/index.mjs",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"import": "./dist/index.mjs"
+		},
+		"./admin": "./src/admin/index.tsx"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "tsdown src/index.ts --format esm --dts --clean",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@tailwindcss/vite": "^4.3.5",
+		"class-variance-authority": "^0.7.1",
+		"cn": "^0.5.2",
+		"lucide-react": "^1.70.0",
+		"react": "catalog:",
+		"react-dom": "catalog:"
+	},
+	"devDependencies": {
+		"@emdash-cms/plugin-cli": "catalog:",
+		"@types/react": "^19.0.0",
+		"emdash": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"tsdown": "^0.20.0",
+		"typescript": "^5.9.0"
+	},
+	"peerDependencies": {
+		"emdash": "catalog:",
+		"react": "^18.0.0 || ^19.0.0"
+	}
+}

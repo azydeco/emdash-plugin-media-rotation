@@ -1,0 +1,246 @@
+import type { PluginAdminExports } from "emdash";
+import { apiFetch } from "emdash/plugin-utils";
+import { useCallback, useEffect, useState } from "react";
+
+import { MediaRotationRule } from "../types";
+
+export function RulesPage() {
+	const [rules, setRules] = useState<MediaRotationRule[]>([]);
+
+	const load = useCallback(async () => {
+		try {
+			const response = await apiFetch(
+				"/_emdash/api/plugins/emdash-plugin-media-rotation/get-rules",
+			);
+			if (response.ok) {
+				const result = await response.json();
+				const savedRules = result.data.savedRules;
+				console.log(savedRules);
+				setRules(savedRules);
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	}, []);
+
+	useEffect(() => {
+		void load();
+	}, [load]);
+
+	function addRule() {
+		const newRule: MediaRotationRule = {
+			id: crypto.randomUUID(),
+			name: "New Rule",
+			enabled: true,
+			priority: 0,
+			targetMedia: {
+				url: "",
+				type: "image",
+				scope: "all",
+			},
+			schedule: {
+				startDate: new Date().toISOString(),
+				endDate: new Date().toISOString(),
+				recurrence: "none",
+				timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+			},
+			replacementMedia: {
+				url: "",
+			},
+			createdAt: new Date().toISOString(),
+			updatedAt: new Date().toISOString(),
+		};
+		setRules([...(rules ?? []), newRule]);
+	}
+
+	async function saveRules() {
+		try {
+			const response = await apiFetch(
+				"/_emdash/api/plugins/emdash-plugin-media-rotation/save-rules",
+				{
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ rules }),
+				},
+			);
+			if (response.ok) {
+				console.log(await response.json());
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	}
+
+	return (
+		<section className="space-y-4">
+			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
+			<div className="flex gap-4">
+				<button
+					className="hover:cursor-pointer"
+					onClick={() => {
+						addRule();
+					}}
+				>
+					Add a new rule
+				</button>
+				<button className="hover:cursor-pointer" onClick={() => saveRules()}>
+					Save
+				</button>
+			</div>
+			{rules &&
+				rules.length > 0 &&
+				rules.map((i) => (
+					<form key={i.id}>
+						<div className="border flex gap-4 p-4">
+							<div className="flex flex-col gap-4">
+								<div>Priority</div>
+								<input
+									className="border"
+									type="number"
+									value={i.priority}
+									onChange={(e) => {
+										const newRules = rules.map((rule) =>
+											rule.id === i.id
+												? {
+														...rule,
+														priority: e.target.valueAsNumber,
+														updatedAt: new Date().toISOString(),
+													}
+												: rule,
+										);
+										setRules(newRules);
+									}}
+								/>
+							</div>
+							<div className="flex flex-col gap-4">
+								<div className="flex gap-4">
+									{/* Date inputs */}
+									<div>From</div>
+									<input
+										className="border"
+										type="datetime-local"
+										value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															schedule: {
+																...rule.schedule,
+																startDate: new Date(e.target.value).toISOString(),
+															},
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+									<div>To</div>
+									<input
+										className="border"
+										type="datetime-local"
+										value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															schedule: {
+																...rule.schedule,
+																endDate: new Date(e.target.value).toISOString(),
+															},
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex gap-4">
+									<div>Target</div>
+									{/* Emdash Media Library or site path/URL */}
+									<input
+										className="border"
+										defaultValue={i.targetMedia.url}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															targetMedia: {
+																...rule.targetMedia,
+																url: e.target.value,
+															},
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex gap-4">
+									<div>Replacement URL</div>
+									<input
+										className="border"
+										defaultValue={i.replacementMedia.url}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															replacementMedia: {
+																...rule.replacementMedia,
+																url: e.target.value,
+															},
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex gap-4">
+									<div>Enabled</div>
+									<input
+										type="checkbox"
+										checked={i.enabled}
+										onChange={(e) => {
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															enabled: e.target.checked,
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex gap-4">
+									<button
+										className="hover:cursor-pointer"
+										onClick={() => {
+											const newRules = rules.filter((rule) => rule.id !== i.id);
+											setRules(newRules);
+										}}
+									>
+										Remove Rule
+									</button>
+								</div>
+							</div>
+						</div>
+					</form>
+				))}
+		</section>
+	);
+}
+
+export const pages: PluginAdminExports["pages"] = {
+	"/rules": RulesPage,
+};
