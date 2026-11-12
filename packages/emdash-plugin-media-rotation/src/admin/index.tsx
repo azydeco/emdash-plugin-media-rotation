@@ -126,9 +126,11 @@ export function RulesPage() {
 				rules.length > 0 &&
 				rules.map((i) => (
 					<>
-						{i.targetMedia.url === i.replacementMedia.url && (
-							<div>Your target and replacement URLs are the same</div>
-						)}
+						{i.targetMedia.url.length > 0 &&
+							i.replacementMedia.url.length > 0 &&
+							i.targetMedia.url === i.replacementMedia.url && (
+								<div>Your target and replacement URLs are the same</div>
+							)}
 						<form key={i.id}>
 							<div className="border flex gap-4 p-4">
 								<div className="flex flex-col gap-4">
