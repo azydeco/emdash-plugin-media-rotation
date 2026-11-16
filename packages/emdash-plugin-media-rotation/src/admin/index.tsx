@@ -4,10 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule } from "../types";
 
+type sortOptions = "asc" | "desc" | "none";
+
 export function RulesPage() {
 	const [rules, setRules] = useState<MediaRotationRule[]>([]);
 	const [unsavedRules, setUnsavedRules] = useState<boolean>(false);
-	const [sortDirection, setSortDirection] = useState<"asc" | "desc" | "none">("none");
+	const [sortDirection, setSortDirection] = useState<sortOptions>("none");
 
 	const load = useCallback(async () => {
 		try {
