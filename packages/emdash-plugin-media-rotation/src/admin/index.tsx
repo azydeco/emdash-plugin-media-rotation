@@ -1,3 +1,4 @@
+import { MediaPickerModal } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
 import { useCallback, useEffect, useState } from "react";
