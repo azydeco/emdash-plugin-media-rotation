@@ -225,6 +225,14 @@ export function RulesPage() {
 												setRules(newRules);
 											}}
 										/>
+										<button
+											className="hover:cursor-pointer"
+											onClick={() => {
+												pickMedia();
+											}}
+										>
+											Pick from media library
+										</button>
 									</div>
 									<div className="flex gap-4">
 										<div>Replacement URL</div>
@@ -249,6 +257,7 @@ export function RulesPage() {
 											}}
 										/>
 										<button
+											className="hover:cursor-pointer"
 											onClick={() => {
 												pickMedia();
 											}}
