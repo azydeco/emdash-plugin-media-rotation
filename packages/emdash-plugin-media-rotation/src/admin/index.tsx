@@ -4,12 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule } from "../types";
 
-type sortOptions = "asc" | "desc" | "none";
+const sortOptions = { None: "none", Asc: "asc", Desc: "desc" } as const;
+type SortOptions = (typeof sortOptions)[keyof typeof sortOptions];
 
 export function RulesPage() {
 	const [rules, setRules] = useState<MediaRotationRule[]>([]);
 	const [unsavedRules, setUnsavedRules] = useState<boolean>(false);
-	const [sortDirection, setSortDirection] = useState<sortOptions>("none");
+	const [sortDirection, setSortDirection] = useState<SortOptions>("none");
 
 	const load = useCallback(async () => {
 		try {
@@ -96,26 +97,16 @@ export function RulesPage() {
 			</div>
 			{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
 			<div className="flex gap-4">
-				<div>Sort by priority</div>
+				<span>Sort by priority</span>
 				<select
 					value={sortDirection}
 					onChange={(e) => {
-						if (
-							e.target.value === "asc" ||
-							e.target.value === "desc" ||
-							e.target.value === "none"
-						) {
+						if (e.target.value === sortOptions.Asc || e.target.value === sortOptions.Desc) {
 							setSortDirection(e.target.value);
-							if (
-								typeof e.target.value === "string" ||
-								e.target.value === "asc" ||
-								e.target.value === "desc"
-							) {
-								const sortedRules = [...rules].sort((a, b) =>
-									e.target.value === "asc" ? a.priority - b.priority : b.priority - a.priority,
-								);
-								setRules(sortedRules);
-							}
+							const sortedRules = [...rules].sort((a, b) =>
+								e.target.value === "asc" ? a.priority - b.priority : b.priority - a.priority,
+							);
+							setRules(sortedRules);
 						}
 					}}
 				>
