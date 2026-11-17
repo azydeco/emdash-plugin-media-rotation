@@ -79,6 +79,27 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 							return higherPriorityRule === a ? -1 : 1;
 						});
 						const highestPriorityRule = sortedRules[0];
+
+						const replaceCode = `function () {
+							const targetMediaUrl = "${highestPriorityRule.targetMedia.url}"
+							const replacementMediaUrl = "${highestPriorityRule.replacementMedia.url}"
+
+							const elements = document.querySelectorAll('img[src*="{targetMediaUrl}"]')
+							console.log(elements)
+							console.log(replacementMediaUrl)
+						}`;
+
+						return [
+							{
+								kind: "html",
+								placement: "head",
+								html: `
+								<script>
+									(${replaceCode})();
+								</script>
+								`,
+							},
+						];
 					}
 				}
 
