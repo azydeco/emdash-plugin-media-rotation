@@ -64,13 +64,15 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 				}
 			},
 			"page:fragments": async (event, ctx) => {
-				const string1 = (await ctx.settings.get<string>("rules")) ?? "";
+				const rules = (await ctx.settings.get<MediaRotationRule[]>("rules")) ?? [];
+				const enabledRules = rules.filter((rule) => rule.enabled);
+				console.log(enabledRules);
+
 				return [
 					{
-						kind: "html",
-						placement: "body:start",
-						html: `<div>${string1}</div>`,
-						key: `key_${string1}`,
+						kind: "inline-script",
+						placement: "head",
+						code: ``,
 					},
 				];
 			},
@@ -91,7 +93,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 			"get-rules": {
 				methods: ["GET"],
 				handler: async (ctx) => {
-					const rules = (await ctx.settings.get("rules")) ?? [];
+					const rules = (await ctx.settings.get<MediaRotationRule[]>("rules")) ?? [];
 					return { savedRules: rules };
 				},
 			},
