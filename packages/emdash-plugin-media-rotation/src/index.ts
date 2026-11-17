@@ -78,7 +78,16 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 							const higherPriorityRule = determinePriority(a, b);
 							return higherPriorityRule === a ? -1 : 1;
 						});
+
 						const highestPriorityRule = sortedRules[0];
+
+						const targets: string[] = [];
+						const replacements: string[] = [];
+
+						sortedRules.forEach((e) => {
+							targets.push(e.targetMedia.url);
+							replacements.push(e.replacementMedia.url);
+						});
 
 						const replaceCode = `function () {
 							const targetMediaUrl = "${highestPriorityRule.targetMedia.url}"
