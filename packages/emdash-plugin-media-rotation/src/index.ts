@@ -92,11 +92,16 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 						const replaceCode = `function () {
 							const targetMediaUrl = "${highestPriorityRule.targetMedia.url}"
 							const replacementMediaUrl = "${highestPriorityRule.replacementMedia.url}"
+							const targetList = ${JSON.stringify(targets)};
+							const replacementList = ${JSON.stringify(replacements)};
+
 							const findElements = () => {
 								const elements = window.document.querySelectorAll("img")
 
 								console.log(targetMediaUrl)
 								console.log(replacementMediaUrl)
+								console.log(targetList)
+								console.log(replacementList)
 								console.log(elements)
 							};
 
