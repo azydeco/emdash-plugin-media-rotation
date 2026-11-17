@@ -45,6 +45,7 @@
 		"react-dom": "catalog:"
 	},
 	"devDependencies": {
+		"@emdash-cms/admin": "catalog:",
 		"@emdash-cms/plugin-cli": "catalog:",
 		"@types/react": "^19.0.0",
 		"emdash": "catalog:",
@@ -54,6 +55,7 @@
 		"typescript": "^5.9.0"
 	},
 	"peerDependencies": {
+		"@emdash-cms/admin": "catalog:",
 		"emdash": "catalog:",
 		"react": "^18.0.0 || ^19.0.0"
 	}

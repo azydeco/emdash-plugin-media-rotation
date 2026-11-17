@@ -1,11 +1,22 @@
+import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
 import { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule } from "../types";
 
+const sortOptions = { None: "none", Asc: "asc", Desc: "desc" } as const;
+type SortOptions = (typeof sortOptions)[keyof typeof sortOptions];
+type MediaField = "targetMedia" | "replacementMedia";
+
 export function RulesPage() {
 	const [rules, setRules] = useState<MediaRotationRule[]>([]);
+	const [unsavedRules, setUnsavedRules] = useState<boolean>(false);
+	const [sortDirection, setSortDirection] = useState<SortOptions>("none");
+	const [pickerTarget, setPickerTarget] = useState<{
+		ruleId: string;
+		field: MediaField;
+	} | null>(null);
 
 	const load = useCallback(async () => {
 		try {
@@ -65,10 +76,37 @@ export function RulesPage() {
 			);
 			if (response.ok) {
 				console.log(await response.json());
+				setUnsavedRules(false);
 			}
 		} catch (e) {
 			console.log(e);
 		}
+	}
+
+	function pickMedia(ruleId: string, field: MediaField) {
+		setPickerTarget({ ruleId, field });
+	}
+
+	function selectMedia(item: MediaItem) {
+		if (!pickerTarget) return;
+
+		setRules((currentRules) =>
+			currentRules.map((rule) => {
+				if (rule.id !== pickerTarget.ruleId) return rule;
+
+				return {
+					...rule,
+					[pickerTarget.field]: {
+						...rule[pickerTarget.field],
+						id: item.id,
+						url: item.url,
+					},
+					updatedAt: new Date().toISOString(),
+				};
+			}),
+		);
+		setUnsavedRules(true);
+		setPickerTarget(null);
 	}
 
 	return (
@@ -87,156 +125,224 @@ export function RulesPage() {
 					Save
 				</button>
 			</div>
+			{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
+			<div className="flex gap-4">
+				<span>Sort by priority</span>
+				<select
+					value={sortDirection}
+					onChange={(e) => {
+						if (e.target.value === sortOptions.Asc || e.target.value === sortOptions.Desc) {
+							setSortDirection(e.target.value);
+							const sortedRules = [...rules].sort((a, b) =>
+								e.target.value === "asc" ? a.priority - b.priority : b.priority - a.priority,
+							);
+							setRules(sortedRules);
+						}
+					}}
+				>
+					<option value="none">None</option>
+					<option value="asc">Ascending</option>
+					<option value="desc">Descending</option>
+				</select>
+			</div>
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
-					<form key={i.id}>
-						<div className="border flex gap-4 p-4">
-							<div className="flex flex-col gap-4">
-								<div>Priority</div>
-								<input
-									className="border"
-									type="number"
-									value={i.priority}
-									onChange={(e) => {
-										const newRules = rules.map((rule) =>
-											rule.id === i.id
-												? {
-														...rule,
-														priority: e.target.valueAsNumber,
-														updatedAt: new Date().toISOString(),
-													}
-												: rule,
-										);
-										setRules(newRules);
-									}}
-								/>
+					<>
+						{i.targetMedia.url.length > 0 &&
+							i.replacementMedia.url.length > 0 &&
+							i.targetMedia.url === i.replacementMedia.url && (
+								<div>Your target and replacement URLs are the same</div>
+							)}
+						<form key={i.id}>
+							<div className="border flex gap-4 p-4">
+								<div className="flex flex-col gap-4">
+									<div>Priority</div>
+									<input
+										className="border"
+										type="number"
+										value={i.priority}
+										onChange={(e) => {
+											setUnsavedRules(true);
+											const newRules = rules.map((rule) =>
+												rule.id === i.id
+													? {
+															...rule,
+															priority: e.target.valueAsNumber,
+															updatedAt: new Date().toISOString(),
+														}
+													: rule,
+											);
+											setRules(newRules);
+										}}
+									/>
+								</div>
+								<div className="flex flex-col gap-4">
+									<div className="flex gap-4">
+										{/* Date inputs */}
+										<div>From</div>
+										<input
+											className="border"
+											type="datetime-local"
+											value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																schedule: {
+																	...rule.schedule,
+																	startDate: new Date(e.target.value).toISOString(),
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+										<div>To</div>
+										<input
+											className="border"
+											type="datetime-local"
+											value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																schedule: {
+																	...rule.schedule,
+																	endDate: new Date(e.target.value).toISOString(),
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<div>Target</div>
+										{/* Emdash Media Library or site path/URL */}
+										<input
+											className="border"
+											value={i.targetMedia.url}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																targetMedia: {
+																	...rule.targetMedia,
+																	id: undefined,
+																	url: e.target.value,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+										<button
+											type="button"
+											className="hover:cursor-pointer"
+											onClick={() => {
+												pickMedia(i.id, "targetMedia");
+											}}
+										>
+											Pick from media library
+										</button>
+									</div>
+									<div className="flex gap-4">
+										<div>Replacement URL</div>
+										<input
+											className="border"
+											value={i.replacementMedia.url}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																replacementMedia: {
+																	...rule.replacementMedia,
+																	id: undefined,
+																	url: e.target.value,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+										<button
+											type="button"
+											className="hover:cursor-pointer"
+											onClick={() => {
+												pickMedia(i.id, "replacementMedia");
+											}}
+										>
+											Pick from media library
+										</button>
+									</div>
+									<div className="flex gap-4">
+										<div>Enabled</div>
+										<input
+											type="checkbox"
+											checked={i.enabled}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																enabled: e.target.checked,
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<button
+											className="hover:cursor-pointer"
+											onClick={() => {
+												setUnsavedRules(true);
+												const newRules = rules.filter((rule) => rule.id !== i.id);
+												setRules(newRules);
+											}}
+										>
+											Remove Rule
+										</button>
+									</div>
+								</div>
 							</div>
-							<div className="flex flex-col gap-4">
-								<div className="flex gap-4">
-									{/* Date inputs */}
-									<div>From</div>
-									<input
-										className="border"
-										type="datetime-local"
-										value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															schedule: {
-																...rule.schedule,
-																startDate: new Date(e.target.value).toISOString(),
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-									<div>To</div>
-									<input
-										className="border"
-										type="datetime-local"
-										value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															schedule: {
-																...rule.schedule,
-																endDate: new Date(e.target.value).toISOString(),
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<div>Target</div>
-									{/* Emdash Media Library or site path/URL */}
-									<input
-										className="border"
-										defaultValue={i.targetMedia.url}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															targetMedia: {
-																...rule.targetMedia,
-																url: e.target.value,
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<div>Replacement URL</div>
-									<input
-										className="border"
-										defaultValue={i.replacementMedia.url}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															replacementMedia: {
-																...rule.replacementMedia,
-																url: e.target.value,
-															},
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<div>Enabled</div>
-									<input
-										type="checkbox"
-										checked={i.enabled}
-										onChange={(e) => {
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															enabled: e.target.checked,
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
-								</div>
-								<div className="flex gap-4">
-									<button
-										className="hover:cursor-pointer"
-										onClick={() => {
-											const newRules = rules.filter((rule) => rule.id !== i.id);
-											setRules(newRules);
-										}}
-									>
-										Remove Rule
-									</button>
-								</div>
-							</div>
-						</div>
-					</form>
+						</form>
+					</>
 				))}
+			<MediaPickerModal
+				open={pickerTarget !== null}
+				onOpenChange={(open) => {
+					if (!open) setPickerTarget(null);
+				}}
+				onSelect={selectMedia}
+				localOnly
+				mimeTypeFilter={
+					pickerTarget?.field === "targetMedia" &&
+					rules.find((rule) => rule.id === pickerTarget.ruleId)?.targetMedia.type === "pdf"
+						? "application/pdf"
+						: "image/"
+				}
+			/>
 		</section>
 	);
 }
