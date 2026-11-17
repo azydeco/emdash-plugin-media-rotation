@@ -66,7 +66,13 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 			"page:fragments": async (event, ctx) => {
 				const rules = (await ctx.settings.get<MediaRotationRule[]>("rules")) ?? [];
 				const enabledRules = rules.filter((rule) => rule.enabled);
-				console.log(enabledRules);
+				if (enabledRules.length && enabledRules.length > 0) {
+					const sortedRules = enabledRules.sort((a, b) => {
+						const higherPriorityRule = determinePriority(a, b);
+						return higherPriorityRule === a ? -1 : 1;
+					});
+					const highestPriorityRule = sortedRules[0];
+				}
 
 				return [
 					{
