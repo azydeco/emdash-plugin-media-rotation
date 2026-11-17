@@ -85,9 +85,12 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 							const replacementMediaUrl = "${highestPriorityRule.replacementMedia.url}"
 
 							const elements = document.querySelectorAll('img[src*="{targetMediaUrl}"]')
-							console.log(elements)
+							console.log(targetMediaUrl)
 							console.log(replacementMediaUrl)
+							console.log(elements)
 						}`;
+
+						const stringCode = String(replaceCode);
 
 						return [
 							{
@@ -95,7 +98,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 								placement: "head",
 								html: `
 								<script>
-									(${replaceCode})();
+									(${stringCode})();
 								</script>
 								`,
 							},
