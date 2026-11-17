@@ -94,13 +94,9 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 
 						return [
 							{
-								kind: "html",
+								kind: "inline-script",
 								placement: "head",
-								html: `
-<script>
-(${stringCode})();
-</script>
-`,
+								code: `(${stringCode})();`,
 							},
 						];
 					}
