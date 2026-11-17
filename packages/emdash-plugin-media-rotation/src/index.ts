@@ -83,11 +83,19 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 						const replaceCode = `function () {
 							const targetMediaUrl = "${highestPriorityRule.targetMedia.url}"
 							const replacementMediaUrl = "${highestPriorityRule.replacementMedia.url}"
+							const findElements = () => {
+								const elements = window.document.querySelectorAll("img")
 
-							const elements = document.querySelectorAll('img[src*="{targetMediaUrl}"]')
-							console.log(targetMediaUrl)
-							console.log(replacementMediaUrl)
-							console.log(elements)
+								console.log(targetMediaUrl)
+								console.log(replacementMediaUrl)
+								console.log(elements)
+							};
+
+							if (window.document.readyState === "loading") {
+								window.document.addEventListener("DOMContentLoaded", findElements, { once: true });
+							} else {
+								findElements();
+							}
 						}`;
 
 						const stringCode = String(replaceCode);
