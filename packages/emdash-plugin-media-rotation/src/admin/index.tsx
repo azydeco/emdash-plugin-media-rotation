@@ -1,4 +1,4 @@
-import { MediaPickerModal } from "@emdash-cms/admin";
+import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
 import { useCallback, useEffect, useState } from "react";
@@ -7,11 +7,16 @@ import { MediaRotationRule } from "../types";
 
 const sortOptions = { None: "none", Asc: "asc", Desc: "desc" } as const;
 type SortOptions = (typeof sortOptions)[keyof typeof sortOptions];
+type MediaField = "targetMedia" | "replacementMedia";
 
 export function RulesPage() {
 	const [rules, setRules] = useState<MediaRotationRule[]>([]);
 	const [unsavedRules, setUnsavedRules] = useState<boolean>(false);
 	const [sortDirection, setSortDirection] = useState<SortOptions>("none");
+	const [pickerTarget, setPickerTarget] = useState<{
+		ruleId: string;
+		field: MediaField;
+	} | null>(null);
 
 	const load = useCallback(async () => {
 		try {
@@ -78,7 +83,31 @@ export function RulesPage() {
 		}
 	}
 
-	function pickMedia() {}
+	function pickMedia(ruleId: string, field: MediaField) {
+		setPickerTarget({ ruleId, field });
+	}
+
+	function selectMedia(item: MediaItem) {
+		if (!pickerTarget) return;
+
+		setRules((currentRules) =>
+			currentRules.map((rule) => {
+				if (rule.id !== pickerTarget.ruleId) return rule;
+
+				return {
+					...rule,
+					[pickerTarget.field]: {
+						...rule[pickerTarget.field],
+						id: item.id,
+						url: item.url,
+					},
+					updatedAt: new Date().toISOString(),
+				};
+			}),
+		);
+		setUnsavedRules(true);
+		setPickerTarget(null);
+	}
 
 	return (
 		<section className="space-y-4">
@@ -201,7 +230,7 @@ export function RulesPage() {
 										{/* Emdash Media Library or site path/URL */}
 										<input
 											className="border"
-											defaultValue={i.targetMedia.url}
+											value={i.targetMedia.url}
 											onChange={(e) => {
 												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
@@ -210,6 +239,7 @@ export function RulesPage() {
 																...rule,
 																targetMedia: {
 																	...rule.targetMedia,
+																	id: undefined,
 																	url: e.target.value,
 																},
 																updatedAt: new Date().toISOString(),
@@ -220,9 +250,10 @@ export function RulesPage() {
 											}}
 										/>
 										<button
+											type="button"
 											className="hover:cursor-pointer"
 											onClick={() => {
-												pickMedia();
+												pickMedia(i.id, "targetMedia");
 											}}
 										>
 											Pick from media library
@@ -232,7 +263,7 @@ export function RulesPage() {
 										<div>Replacement URL</div>
 										<input
 											className="border"
-											defaultValue={i.replacementMedia.url}
+											value={i.replacementMedia.url}
 											onChange={(e) => {
 												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
@@ -241,6 +272,7 @@ export function RulesPage() {
 																...rule,
 																replacementMedia: {
 																	...rule.replacementMedia,
+																	id: undefined,
 																	url: e.target.value,
 																},
 																updatedAt: new Date().toISOString(),
@@ -251,9 +283,10 @@ export function RulesPage() {
 											}}
 										/>
 										<button
+											type="button"
 											className="hover:cursor-pointer"
 											onClick={() => {
-												pickMedia();
+												pickMedia(i.id, "replacementMedia");
 											}}
 										>
 											Pick from media library
@@ -296,6 +329,20 @@ export function RulesPage() {
 						</form>
 					</>
 				))}
+			<MediaPickerModal
+				open={pickerTarget !== null}
+				onOpenChange={(open) => {
+					if (!open) setPickerTarget(null);
+				}}
+				onSelect={selectMedia}
+				localOnly
+				mimeTypeFilter={
+					pickerTarget?.field === "targetMedia" &&
+					rules.find((rule) => rule.id === pickerTarget.ruleId)?.targetMedia.type === "pdf"
+						? "application/pdf"
+						: "image/"
+				}
+			/>
 		</section>
 	);
 }
