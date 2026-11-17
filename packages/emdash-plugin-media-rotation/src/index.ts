@@ -97,10 +97,10 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 								kind: "html",
 								placement: "head",
 								html: `
-								<script>
-									(${stringCode})();
-								</script>
-								`,
+<script>
+(${stringCode})();
+</script>
+`,
 							},
 						];
 					}
@@ -110,7 +110,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 					{
 						kind: "inline-script",
 						placement: "head",
-						code: ``,
+						code: `console.log("No enabled media rotation rules")`,
 					},
 				];
 			},
