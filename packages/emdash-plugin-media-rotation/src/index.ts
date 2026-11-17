@@ -64,14 +64,22 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 				}
 			},
 			"page:fragments": async (event, ctx) => {
+				const now = new Date();
 				const rules = (await ctx.settings.get<MediaRotationRule[]>("rules")) ?? [];
 				const enabledRules = rules.filter((rule) => rule.enabled);
 				if (enabledRules.length && enabledRules.length > 0) {
-					const sortedRules = enabledRules.sort((a, b) => {
-						const higherPriorityRule = determinePriority(a, b);
-						return higherPriorityRule === a ? -1 : 1;
+					const currentRules = enabledRules.filter((rule) => {
+						const startDate = new Date(rule.schedule.startDate);
+						const endDate = new Date(rule.schedule.endDate);
+						return now >= startDate && now <= endDate;
 					});
-					const highestPriorityRule = sortedRules[0];
+					if (currentRules.length && currentRules.length > 0) {
+						const sortedRules = enabledRules.sort((a, b) => {
+							const higherPriorityRule = determinePriority(a, b);
+							return higherPriorityRule === a ? -1 : 1;
+						});
+						const highestPriorityRule = sortedRules[0];
+					}
 				}
 
 				return [
