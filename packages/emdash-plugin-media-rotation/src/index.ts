@@ -97,6 +97,13 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 								console.log(targetList)
 								console.log(replacementList)
 								console.log(elements)
+
+								elements.forEach((element) => {
+									console.log(element)
+									element.src = "https://picsum.photos/200";
+									element.removeAttribute("srcset");
+									element.removeAttribute("sizes");
+								})
 							};
 
 							if (window.document.readyState === "loading") {
