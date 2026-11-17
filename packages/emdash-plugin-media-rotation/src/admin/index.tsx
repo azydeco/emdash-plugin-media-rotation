@@ -1,7 +1,7 @@
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule } from "../types";
 
@@ -148,13 +148,13 @@ export function RulesPage() {
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
-					<>
+					<React.Fragment key={i.id}>
 						{i.targetMedia.url.length > 0 &&
 							i.replacementMedia.url.length > 0 &&
 							i.targetMedia.url === i.replacementMedia.url && (
 								<div>Your target and replacement URLs are the same</div>
 							)}
-						<form key={i.id}>
+						<form>
 							<div className="border flex gap-4 p-4">
 								<div className="flex flex-col gap-4">
 									<div>Priority</div>
@@ -327,7 +327,7 @@ export function RulesPage() {
 								</div>
 							</div>
 						</form>
-					</>
+					</React.Fragment>
 				))}
 			<MediaPickerModal
 				open={pickerTarget !== null}
