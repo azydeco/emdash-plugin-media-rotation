@@ -92,11 +92,11 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 							const replacementList = ${JSON.stringify(replacements)};
 
 							const findElements = () => {
-								const elements = window.document.querySelectorAll("img")
+								const elements = window.document.querySelectorAll("img");
 
-								console.log(targetList)
-								console.log(replacementList)
-								console.log(elements)
+								console.log(targetList);
+								console.log(replacementList);
+								console.log(elements);
 
 								const normalizeUrl = (url) => {
 									try {
@@ -108,10 +108,9 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 
 								elements.forEach((element) => {
 									console.log(element)
-									element.src = "https://picsum.photos/200";
-									element.removeAttribute("srcset");
-									element.removeAttribute("sizes");
-								})
+									const src = normalizeUrl(element.src);
+									const srcset = normalizeUrl(element.srcset);
+								});
 							};
 
 							if (window.document.readyState === "loading") {
