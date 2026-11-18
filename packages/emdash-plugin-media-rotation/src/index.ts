@@ -107,9 +107,19 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 								};
 
 								elements.forEach((element) => {
-									console.log(element)
+									console.log(element);
 									const src = normalizeUrl(element.src);
 									const srcset = normalizeUrl(element.srcset);
+									const targetIndex = targetList.findIndex((target) => {
+										if (!target) return false;
+										const normalizedTarget = normalizeUrl(target);
+										return src.includes(normalizedTarget) || srcset.includes(normalizedTarget);
+									});
+
+									if (targetIndex > -1) {
+										element.src = replacementList[targetIndex];
+										element.srcset = replacementList[targetIndex];
+									}
 								});
 							};
 
