@@ -1,9 +1,9 @@
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
-import { MediaRotationRule } from "../types";
+import { MediaRotationRule, RecurrenceType } from "../types";
 
 const sortOptions = { None: "none", Asc: "asc", Desc: "desc" } as const;
 type SortOptions = (typeof sortOptions)[keyof typeof sortOptions];
@@ -51,7 +51,7 @@ export function RulesPage() {
 			},
 			schedule: {
 				startDate: new Date().toISOString(),
-				endDate: new Date().toISOString(),
+				endDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
 				recurrence: "none",
 				timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 			},
@@ -148,13 +148,13 @@ export function RulesPage() {
 			{rules &&
 				rules.length > 0 &&
 				rules.map((i) => (
-					<>
+					<React.Fragment key={i.id}>
 						{i.targetMedia.url.length > 0 &&
 							i.replacementMedia.url.length > 0 &&
 							i.targetMedia.url === i.replacementMedia.url && (
 								<div>Your target and replacement URLs are the same</div>
 							)}
-						<form key={i.id}>
+						<form>
 							<div className="border flex gap-4 p-4">
 								<div className="flex flex-col gap-4">
 									<div>Priority</div>
@@ -180,7 +180,7 @@ export function RulesPage() {
 								<div className="flex flex-col gap-4">
 									<div className="flex gap-4">
 										{/* Date inputs */}
-										<div>From</div>
+										<span>From</span>
 										<input
 											className="border"
 											type="datetime-local"
@@ -202,7 +202,7 @@ export function RulesPage() {
 												setRules(newRules);
 											}}
 										/>
-										<div>To</div>
+										<span>To</span>
 										<input
 											className="border"
 											type="datetime-local"
@@ -226,7 +226,31 @@ export function RulesPage() {
 										/>
 									</div>
 									<div className="flex gap-4">
-										<div>Target</div>
+										<span>Annual</span>
+										<input
+											type="checkbox"
+											checked={i.schedule.recurrence === "annual"}
+											onChange={(e) => {
+												const recurrenceType: RecurrenceType = e.target.checked ? "annual" : "none";
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																schedule: {
+																	...rule.schedule,
+																	recurrence: recurrenceType,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<span>Target</span>
 										{/* Emdash Media Library or site path/URL */}
 										<input
 											className="border"
@@ -260,7 +284,7 @@ export function RulesPage() {
 										</button>
 									</div>
 									<div className="flex gap-4">
-										<div>Replacement URL</div>
+										<span>Replacement URL</span>
 										<input
 											className="border"
 											value={i.replacementMedia.url}
@@ -293,7 +317,7 @@ export function RulesPage() {
 										</button>
 									</div>
 									<div className="flex gap-4">
-										<div>Enabled</div>
+										<span>Enabled</span>
 										<input
 											type="checkbox"
 											checked={i.enabled}
@@ -327,7 +351,7 @@ export function RulesPage() {
 								</div>
 							</div>
 						</form>
-					</>
+					</React.Fragment>
 				))}
 			<MediaPickerModal
 				open={pickerTarget !== null}

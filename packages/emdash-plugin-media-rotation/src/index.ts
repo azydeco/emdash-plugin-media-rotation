@@ -63,14 +63,94 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 					await ctx.settings.set("enabled", false);
 				}
 			},
-			"page:fragments": async (event, ctx) => {
-				const string1 = (await ctx.settings.get<string>("rules")) ?? "";
+			"page:fragments": async (_event, ctx) => {
+				const now = new Date();
+				const rules = (await ctx.settings.get<MediaRotationRule[]>("rules")) ?? [];
+				const enabledRules = rules.filter((rule) => rule.enabled);
+				if (enabledRules.length && enabledRules.length > 0) {
+					const currentRules = enabledRules.filter((rule) => {
+						if (rule.schedule.recurrence === "annual") {
+							const nowWithoutYear = new Date(0, now.getMonth(), now.getDate());
+							const startDate = new Date(rule.schedule.startDate);
+							const startDateWithoutYear = new Date(0, startDate.getMonth(), startDate.getDate());
+							const endDate = new Date(rule.schedule.endDate);
+							const endDateWithoutYear = new Date(0, endDate.getMonth(), endDate.getDate());
+							return nowWithoutYear >= startDateWithoutYear && nowWithoutYear <= endDateWithoutYear;
+						} else {
+							const startDate = new Date(rule.schedule.startDate);
+							const endDate = new Date(rule.schedule.endDate);
+							return now >= startDate && now <= endDate;
+						}
+					});
+					if (currentRules.length && currentRules.length > 0) {
+						const sortedRules = currentRules.sort((a, b) => {
+							const higherPriorityRule = determinePriority(a, b);
+							return higherPriorityRule === a ? -1 : 1;
+						});
+
+						const targets: string[] = [];
+						const replacements: string[] = [];
+
+						sortedRules.forEach((e) => {
+							targets.push(e.targetMedia.url);
+							replacements.push(e.replacementMedia.url);
+						});
+
+						const replaceCode = `function () {
+							const targetList = ${JSON.stringify(targets)};
+							const replacementList = ${JSON.stringify(replacements)};
+
+							const findElements = () => {
+								const elements = window.document.querySelectorAll("img");
+
+								const normalizeUrl = (url) => {
+									try {
+										return decodeURIComponent(url);
+									} catch {
+										return url;
+									}
+								};
+
+								elements.forEach((element) => {
+									const src = normalizeUrl(element.src);
+									const srcset = normalizeUrl(element.srcset);
+									const targetIndex = targetList.findIndex((target) => {
+										if (!target) return false;
+										const normalizedTarget = normalizeUrl(target);
+										return src.includes(normalizedTarget) || srcset.includes(normalizedTarget);
+									});
+
+									if (targetIndex > -1) {
+										element.src = replacementList[targetIndex];
+										element.srcset = replacementList[targetIndex];
+									}
+								});
+							};
+
+							if (window.document.readyState === "loading") {
+								window.document.addEventListener("DOMContentLoaded", findElements, { once: true });
+							} else {
+								findElements();
+							}
+						}`;
+
+						const stringCode = String(replaceCode);
+
+						return [
+							{
+								kind: "inline-script",
+								placement: "head",
+								code: `(${stringCode})();`,
+							},
+						];
+					}
+				}
+
 				return [
 					{
-						kind: "html",
-						placement: "body:start",
-						html: `<div>${string1}</div>`,
-						key: `key_${string1}`,
+						kind: "inline-script",
+						placement: "head",
+						code: `console.log("No enabled media rotation rules")`,
 					},
 				];
 			},
@@ -91,7 +171,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 			"get-rules": {
 				methods: ["GET"],
 				handler: async (ctx) => {
-					const rules = (await ctx.settings.get("rules")) ?? [];
+					const rules = (await ctx.settings.get<MediaRotationRule[]>("rules")) ?? [];
 					return { savedRules: rules };
 				},
 			},
