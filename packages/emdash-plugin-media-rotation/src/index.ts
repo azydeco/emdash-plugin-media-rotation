@@ -69,9 +69,18 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 				const enabledRules = rules.filter((rule) => rule.enabled);
 				if (enabledRules.length && enabledRules.length > 0) {
 					const currentRules = enabledRules.filter((rule) => {
-						const startDate = new Date(rule.schedule.startDate);
-						const endDate = new Date(rule.schedule.endDate);
-						return now >= startDate && now <= endDate;
+						if (rule.schedule.recurrence === "annual") {
+							const nowWithoutYear = new Date(0, now.getMonth(), now.getDate());
+							const startDate = new Date(rule.schedule.startDate);
+							const startDateWithoutYear = new Date(0, startDate.getMonth(), startDate.getDate());
+							const endDate = new Date(rule.schedule.endDate);
+							const endDateWithoutYear = new Date(0, endDate.getMonth(), endDate.getDate());
+							return nowWithoutYear >= startDateWithoutYear && nowWithoutYear <= endDateWithoutYear;
+						} else {
+							const startDate = new Date(rule.schedule.startDate);
+							const endDate = new Date(rule.schedule.endDate);
+							return now >= startDate && now <= endDate;
+						}
 					});
 					if (currentRules.length && currentRules.length > 0) {
 						const sortedRules = currentRules.sort((a, b) => {
