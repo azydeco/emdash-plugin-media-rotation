@@ -180,7 +180,7 @@ export function RulesPage() {
 								<div className="flex flex-col gap-4">
 									<div className="flex gap-4">
 										{/* Date inputs */}
-										<div>From</div>
+										<span>From</span>
 										<input
 											className="border"
 											type="datetime-local"
@@ -202,7 +202,7 @@ export function RulesPage() {
 												setRules(newRules);
 											}}
 										/>
-										<div>To</div>
+										<span>To</span>
 										<input
 											className="border"
 											type="datetime-local"
@@ -226,7 +226,7 @@ export function RulesPage() {
 										/>
 									</div>
 									<div className="flex gap-4">
-										<div>Annual</div>
+										<span>Annual</span>
 										<input
 											type="checkbox"
 											checked={i.schedule.recurrence === "annual"}
@@ -250,7 +250,7 @@ export function RulesPage() {
 										/>
 									</div>
 									<div className="flex gap-4">
-										<div>Target</div>
+										<span>Target</span>
 										{/* Emdash Media Library or site path/URL */}
 										<input
 											className="border"
@@ -284,7 +284,7 @@ export function RulesPage() {
 										</button>
 									</div>
 									<div className="flex gap-4">
-										<div>Replacement URL</div>
+										<span>Replacement URL</span>
 										<input
 											className="border"
 											value={i.replacementMedia.url}
@@ -317,7 +317,7 @@ export function RulesPage() {
 										</button>
 									</div>
 									<div className="flex gap-4">
-										<div>Enabled</div>
+										<span>Enabled</span>
 										<input
 											type="checkbox"
 											checked={i.enabled}
