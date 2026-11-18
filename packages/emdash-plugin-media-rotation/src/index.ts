@@ -101,7 +101,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 							const replacementList = ${JSON.stringify(replacements)};
 
 							const findElements = () => {
-								const elements = window.document.querySelectorAll("img");
+								const elements = window.document.querySelectorAll("img, svg");
 
 								const normalizeUrl = (url) => {
 									try {
