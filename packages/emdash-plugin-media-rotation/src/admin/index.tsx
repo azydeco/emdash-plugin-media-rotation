@@ -3,7 +3,7 @@ import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
 import React, { useCallback, useEffect, useState } from "react";
 
-import { MediaRotationRule } from "../types";
+import { MediaRotationRule, RecurrenceType } from "../types";
 
 const sortOptions = { None: "none", Asc: "asc", Desc: "desc" } as const;
 type SortOptions = (typeof sortOptions)[keyof typeof sortOptions];
@@ -216,6 +216,30 @@ export function RulesPage() {
 																schedule: {
 																	...rule.schedule,
 																	endDate: new Date(e.target.value).toISOString(),
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex gap-4">
+										<div>Annual</div>
+										<input
+											type="checkbox"
+											checked={i.schedule.recurrence === "annual"}
+											onChange={(e) => {
+												const recurrenceType: RecurrenceType = e.target.checked ? "annual" : "none";
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																schedule: {
+																	...rule.schedule,
+																	recurrence: recurrenceType,
 																},
 																updatedAt: new Date().toISOString(),
 															}
