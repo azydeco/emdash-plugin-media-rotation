@@ -98,6 +98,14 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 								console.log(replacementList)
 								console.log(elements)
 
+								const normalizeUrl = (url) => {
+									try {
+										return decodeURIComponent(url);
+									} catch {
+										return url;
+									}
+								};
+
 								elements.forEach((element) => {
 									console.log(element)
 									element.src = "https://picsum.photos/200";
