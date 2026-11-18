@@ -51,7 +51,7 @@ export function RulesPage() {
 			},
 			schedule: {
 				startDate: new Date().toISOString(),
-				endDate: new Date().toISOString(),
+				endDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
 				recurrence: "none",
 				timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 			},
