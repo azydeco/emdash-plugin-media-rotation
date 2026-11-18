@@ -74,7 +74,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 						return now >= startDate && now <= endDate;
 					});
 					if (currentRules.length && currentRules.length > 0) {
-						const sortedRules = enabledRules.sort((a, b) => {
+						const sortedRules = currentRules.sort((a, b) => {
 							const higherPriorityRule = determinePriority(a, b);
 							return higherPriorityRule === a ? -1 : 1;
 						});
