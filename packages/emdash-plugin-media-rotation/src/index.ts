@@ -63,7 +63,7 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 					await ctx.settings.set("enabled", false);
 				}
 			},
-			"page:fragments": async (event, ctx) => {
+			"page:fragments": async (_event, ctx) => {
 				const now = new Date();
 				const rules = (await ctx.settings.get<MediaRotationRule[]>("rules")) ?? [];
 				const enabledRules = rules.filter((rule) => rule.enabled);
@@ -103,10 +103,6 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 							const findElements = () => {
 								const elements = window.document.querySelectorAll("img");
 
-								console.log(targetList);
-								console.log(replacementList);
-								console.log(elements);
-
 								const normalizeUrl = (url) => {
 									try {
 										return decodeURIComponent(url);
@@ -116,7 +112,6 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 								};
 
 								elements.forEach((element) => {
-									console.log(element);
 									const src = normalizeUrl(element.src);
 									const srcset = normalizeUrl(element.srcset);
 									const targetIndex = targetList.findIndex((target) => {
