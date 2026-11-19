@@ -1,6 +1,7 @@
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
+import { Trash } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule, RecurrenceType } from "../types";
@@ -157,7 +158,7 @@ export function RulesPage() {
 						<form>
 							<div className="border flex gap-4 p-4">
 								<div className="flex flex-col gap-4">
-									<div>Priority</div>
+									<span>Priority</span>
 									<input
 										className="border"
 										type="number"
@@ -177,7 +178,7 @@ export function RulesPage() {
 										}}
 									/>
 								</div>
-								<div className="flex flex-col gap-4">
+								<div className="flex w-full flex-col gap-4">
 									<div className="flex gap-4">
 										{/* Date inputs */}
 										<span>From</span>
@@ -316,37 +317,35 @@ export function RulesPage() {
 											Pick from media library
 										</button>
 									</div>
-									<div className="flex gap-4">
-										<span>Enabled</span>
-										<input
-											type="checkbox"
-											checked={i.enabled}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																enabled: e.target.checked,
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-									</div>
-									<div className="flex gap-4">
-										<button
+									<div className="flex justify-between">
+										<div className="flex gap-4">
+											<span>Enabled</span>
+											<input
+												type="checkbox"
+												checked={i.enabled}
+												onChange={(e) => {
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	enabled: e.target.checked,
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+										</div>
+										<Trash
 											className="hover:cursor-pointer"
 											onClick={() => {
 												setUnsavedRules(true);
 												const newRules = rules.filter((rule) => rule.id !== i.id);
 												setRules(newRules);
 											}}
-										>
-											Remove Rule
-										</button>
+										/>
 									</div>
 								</div>
 							</div>
