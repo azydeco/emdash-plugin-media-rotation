@@ -63,6 +63,7 @@ export function RulesPage() {
 			updatedAt: new Date().toISOString(),
 		};
 		setRules([...(rules ?? []), newRule]);
+		setUnsavedRules(true);
 	}
 
 	async function saveRules() {
