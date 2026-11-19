@@ -103,6 +103,10 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 							const findElements = () => {
 								const elements = window.document.querySelectorAll("img, svg");
 
+								console.log(targetList);
+								console.log(replacementList);
+								console.log(elements);
+
 								const normalizeUrl = (url) => {
 									try {
 										return decodeURIComponent(url);
@@ -120,9 +124,12 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 										return src.includes(normalizedTarget) || srcset.includes(normalizedTarget);
 									});
 
-									if (targetIndex > -1) {
+									if (element instanceof HTMLImageElement && targetIndex > -1) {
 										element.src = replacementList[targetIndex];
 										element.srcset = replacementList[targetIndex];
+									}
+									if (element instanceof SVGElement) {
+									
 									}
 								});
 							};
