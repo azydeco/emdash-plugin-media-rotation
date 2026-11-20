@@ -129,7 +129,9 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 										element.srcset = replacementList[targetIndex];
 									}
 									if (element instanceof SVGElement) {
-									
+										const imgElement = document.createElement("img");
+										imgElement.src = replacementList[targetIndex];
+										element.parentNode?.replaceChild(imgElement, element);
 									}
 								});
 							};
