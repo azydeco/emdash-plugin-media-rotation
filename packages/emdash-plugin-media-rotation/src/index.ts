@@ -89,19 +89,26 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 						});
 
 						const targets: string[] = [];
+						const targetClasses: string[] = [];
 						const replacements: string[] = [];
 
 						sortedRules.forEach((e) => {
 							targets.push(e.targetMedia.url);
+							targetClasses.push(e.targetMedia.className ?? "");
 							replacements.push(e.replacementMedia.url);
 						});
 
 						const replaceCode = `function () {
 							const targetList = ${JSON.stringify(targets)};
+							const targetClassList = ${JSON.stringify(targetClasses)};
 							const replacementList = ${JSON.stringify(replacements)};
 
 							const findElements = () => {
-								const elements = window.document.querySelectorAll("img");
+								const elements = window.document.querySelectorAll("img, svg");
+
+								console.log(targetList);
+								console.log(replacementList);
+								console.log(elements);
 
 								const normalizeUrl = (url) => {
 									try {
@@ -120,9 +127,20 @@ export function createPlugin(_options: ExamplePluginOptions = {}) {
 										return src.includes(normalizedTarget) || srcset.includes(normalizedTarget);
 									});
 
-									if (targetIndex > -1) {
+									if (element instanceof HTMLImageElement && targetIndex > -1) {
 										element.src = replacementList[targetIndex];
 										element.srcset = replacementList[targetIndex];
+									}
+									if (element instanceof SVGElement) {
+										const classIndex = targetClassList.findIndex(
+											(targetClass) => targetClass && element.classList.contains(targetClass),
+										);
+										if (classIndex > -1) {
+											const imgElement = document.createElement("img");
+											imgElement.src = replacementList[classIndex];
+											imgElement.className = element.getAttribute("class") ?? "";
+											element.parentNode?.replaceChild(imgElement, element);
+										}
 									}
 								});
 							};
