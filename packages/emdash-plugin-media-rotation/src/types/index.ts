@@ -11,6 +11,7 @@ export interface MediaRotationRule {
 	targetMedia: {
 		id?: string; // Emdash Media Library ID (if applicable)
 		url: string; // Canonical path or absolute URL of source asset
+		className?: string;
 		type: TargetType; // 'image' | 'pdf'
 		scope: "all" | "content" | "theme"; // Target application scope
 	};

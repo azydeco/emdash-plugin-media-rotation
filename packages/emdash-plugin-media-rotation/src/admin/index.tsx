@@ -47,6 +47,7 @@ export function RulesPage() {
 			priority: 0,
 			targetMedia: {
 				url: "",
+				className: "",
 				type: "image",
 				scope: "all",
 			},
@@ -284,6 +285,29 @@ export function RulesPage() {
 										>
 											Pick from media library
 										</button>
+									</div>
+									<div className="flex gap-4">
+										<span>SVG class</span>
+										<input
+											className="border"
+											value={i.targetMedia.className}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																targetMedia: {
+																	...rule.targetMedia,
+																	className: e.target.value,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
 									</div>
 									<div className="flex gap-4">
 										<span>Replacement URL</span>
