@@ -115,7 +115,7 @@ export function RulesPage() {
 	return (
 		<section className="space-y-4">
 			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
-			<div className="flex gap-4">
+			<div className="flex gap-4 justify-between">
 				<button
 					className="hover:cursor-pointer"
 					onClick={() => {
