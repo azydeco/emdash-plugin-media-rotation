@@ -203,52 +203,56 @@ export function RulesPage() {
 											/>
 										</div>
 									</div>
-									<div className="flex gap-4">
+									<div className="grid grid-cols-2 gap-4">
 										{/* Date inputs */}
-										<span>From</span>
-										<input
-											className="border"
-											type="datetime-local"
-											value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																schedule: {
-																	...rule.schedule,
-																	startDate: new Date(e.target.value).toISOString(),
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-										<span>To</span>
-										<input
-											className="border"
-											type="datetime-local"
-											value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																schedule: {
-																	...rule.schedule,
-																	endDate: new Date(e.target.value).toISOString(),
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
+										<div className="flex gap-4">
+											<span>From</span>
+											<input
+												className="border"
+												type="datetime-local"
+												value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
+												onChange={(e) => {
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	schedule: {
+																		...rule.schedule,
+																		startDate: new Date(e.target.value).toISOString(),
+																	},
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+										</div>
+										<div className="flex gap-4">
+											<span>To</span>
+											<input
+												className="border"
+												type="datetime-local"
+												value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+												onChange={(e) => {
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	schedule: {
+																		...rule.schedule,
+																		endDate: new Date(e.target.value).toISOString(),
+																	},
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+										</div>
 									</div>
 									<div className="flex gap-4">
 										<span>Annual</span>
