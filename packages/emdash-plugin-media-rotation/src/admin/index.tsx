@@ -181,6 +181,28 @@ export function RulesPage() {
 									/>
 								</div>
 								<div className="flex w-full flex-col gap-4">
+									<div className="flex justify-end">
+										<div className="flex gap-4">
+											<span>Enabled</span>
+											<input
+												type="checkbox"
+												checked={i.enabled}
+												onChange={(e) => {
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	enabled: e.target.checked,
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+										</div>
+									</div>
 									<div className="flex gap-4">
 										{/* Date inputs */}
 										<span>From</span>
@@ -342,27 +364,7 @@ export function RulesPage() {
 											Pick from media library
 										</button>
 									</div>
-									<div className="flex justify-between">
-										<div className="flex gap-4">
-											<span>Enabled</span>
-											<input
-												type="checkbox"
-												checked={i.enabled}
-												onChange={(e) => {
-													setUnsavedRules(true);
-													const newRules = rules.map((rule) =>
-														rule.id === i.id
-															? {
-																	...rule,
-																	enabled: e.target.checked,
-																	updatedAt: new Date().toISOString(),
-																}
-															: rule,
-													);
-													setRules(newRules);
-												}}
-											/>
-										</div>
+									<div className="flex justify-end">
 										<Trash
 											className="hover:cursor-pointer"
 											onClick={() => {
