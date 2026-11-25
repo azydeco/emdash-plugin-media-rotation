@@ -314,15 +314,17 @@ export function RulesPage() {
 													}}
 												/>
 											)}
-											<button
-												type="button"
-												className="hover:cursor-pointer"
-												onClick={() => {
-													pickMedia(i.id, "targetMedia");
-												}}
-											>
-												Pick from media library
-											</button>
+											{targetSelection === "media" && (
+												<button
+													type="button"
+													className="hover:cursor-pointer"
+													onClick={() => {
+														pickMedia(i.id, "targetMedia");
+													}}
+												>
+													Pick from media library
+												</button>
+											)}
 										</div>
 									</div>
 									{/* <div className="flex gap-4">
@@ -380,15 +382,17 @@ export function RulesPage() {
 													}}
 												/>
 											)}
-											<button
-												type="button"
-												className="hover:cursor-pointer"
-												onClick={() => {
-													pickMedia(i.id, "replacementMedia");
-												}}
-											>
-												Pick from media library
-											</button>
+											{replacementSelection === "media" && (
+												<button
+													type="button"
+													className="hover:cursor-pointer"
+													onClick={() => {
+														pickMedia(i.id, "replacementMedia");
+													}}
+												>
+													Pick from media library
+												</button>
+											)}
 										</div>
 									</div>
 									<div className="flex justify-end">
