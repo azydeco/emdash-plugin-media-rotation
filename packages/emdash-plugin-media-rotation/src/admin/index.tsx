@@ -286,7 +286,7 @@ export function RulesPage() {
 											className="w-50"
 											items={{ url: "URL", media: "Emdash Media Library", svgClass: "SVG Class" }}
 										/>
-										<div>
+										<div className="flex gap-4">
 											<input
 												className="border"
 												value={i.targetMedia.url}
@@ -319,7 +319,7 @@ export function RulesPage() {
 											</button>
 										</div>
 									</div>
-									<div className="flex gap-4">
+									{/* <div className="flex gap-4">
 										<span>SVG class</span>
 										<input
 											className="border"
@@ -341,39 +341,45 @@ export function RulesPage() {
 												setRules(newRules);
 											}}
 										/>
-									</div>
-									<div className="flex gap-4">
-										<span>Replacement URL</span>
-										<input
-											className="border"
-											value={i.replacementMedia.url}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																replacementMedia: {
-																	...rule.replacementMedia,
-																	id: undefined,
-																	url: e.target.value,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
+									</div> */}
+									<div className="grid grid-cols-2 gap-4">
+										<Select
+											label="Replacement"
+											className="w-50"
+											items={{ url: "URL", media: "Emdash Media Library" }}
 										/>
-										<button
-											type="button"
-											className="hover:cursor-pointer"
-											onClick={() => {
-												pickMedia(i.id, "replacementMedia");
-											}}
-										>
-											Pick from media library
-										</button>
+										<div className="flex gap-4">
+											<input
+												className="border"
+												value={i.replacementMedia.url}
+												onChange={(e) => {
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	replacementMedia: {
+																		...rule.replacementMedia,
+																		id: undefined,
+																		url: e.target.value,
+																	},
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+											<button
+												type="button"
+												className="hover:cursor-pointer"
+												onClick={() => {
+													pickMedia(i.id, "replacementMedia");
+												}}
+											>
+												Pick from media library
+											</button>
+										</div>
 									</div>
 									<div className="flex justify-end">
 										<Trash
