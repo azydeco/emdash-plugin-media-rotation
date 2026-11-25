@@ -1,3 +1,4 @@
+import { Select } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
@@ -278,39 +279,45 @@ export function RulesPage() {
 											}}
 										/>
 									</div>
-									<div className="flex gap-4">
-										<span>Target</span>
+									<div className="grid grid-cols-2 gap-4">
 										{/* Emdash Media Library or site path/URL */}
-										<input
-											className="border"
-											value={i.targetMedia.url}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																targetMedia: {
-																	...rule.targetMedia,
-																	id: undefined,
-																	url: e.target.value,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
+										<Select
+											label="Target"
+											className="w-50"
+											items={{ url: "URL", media: "Emdash Media Library", svgClass: "SVG Class" }}
 										/>
-										<button
-											type="button"
-											className="hover:cursor-pointer"
-											onClick={() => {
-												pickMedia(i.id, "targetMedia");
-											}}
-										>
-											Pick from media library
-										</button>
+										<div>
+											<input
+												className="border"
+												value={i.targetMedia.url}
+												onChange={(e) => {
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	targetMedia: {
+																		...rule.targetMedia,
+																		id: undefined,
+																		url: e.target.value,
+																	},
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+											<button
+												type="button"
+												className="hover:cursor-pointer"
+												onClick={() => {
+													pickMedia(i.id, "targetMedia");
+												}}
+											>
+												Pick from media library
+											</button>
+										</div>
 									</div>
 									<div className="flex gap-4">
 										<span>SVG class</span>
