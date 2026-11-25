@@ -19,6 +19,8 @@ export function RulesPage() {
 		ruleId: string;
 		field: MediaField;
 	} | null>(null);
+	const [targetSelection, setTargetSelection] = useState("url");
+	const [replacementSelection, setReplacementSelection] = useState("url");
 
 	const load = useCallback(async () => {
 		try {
@@ -284,30 +286,34 @@ export function RulesPage() {
 										<Select
 											label="Target"
 											className="w-50"
+											value={targetSelection}
+											onValueChange={(t) => setTargetSelection(t ?? "url")}
 											items={{ url: "URL", media: "Emdash Media Library", svgClass: "SVG Class" }}
 										/>
 										<div className="flex gap-4">
-											<input
-												className="border"
-												value={i.targetMedia.url}
-												onChange={(e) => {
-													setUnsavedRules(true);
-													const newRules = rules.map((rule) =>
-														rule.id === i.id
-															? {
-																	...rule,
-																	targetMedia: {
-																		...rule.targetMedia,
-																		id: undefined,
-																		url: e.target.value,
-																	},
-																	updatedAt: new Date().toISOString(),
-																}
-															: rule,
-													);
-													setRules(newRules);
-												}}
-											/>
+											{(targetSelection === "url" || targetSelection === "media") && (
+												<input
+													className="border"
+													value={i.targetMedia.url}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		targetMedia: {
+																			...rule.targetMedia,
+																			id: undefined,
+																			url: e.target.value,
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											)}
 											<button
 												type="button"
 												className="hover:cursor-pointer"
@@ -346,30 +352,34 @@ export function RulesPage() {
 										<Select
 											label="Replacement"
 											className="w-50"
+											value={replacementSelection}
+											onValueChange={(t) => setReplacementSelection(t ?? "url")}
 											items={{ url: "URL", media: "Emdash Media Library" }}
 										/>
 										<div className="flex gap-4">
-											<input
-												className="border"
-												value={i.replacementMedia.url}
-												onChange={(e) => {
-													setUnsavedRules(true);
-													const newRules = rules.map((rule) =>
-														rule.id === i.id
-															? {
-																	...rule,
-																	replacementMedia: {
-																		...rule.replacementMedia,
-																		id: undefined,
-																		url: e.target.value,
-																	},
-																	updatedAt: new Date().toISOString(),
-																}
-															: rule,
-													);
-													setRules(newRules);
-												}}
-											/>
+											{(replacementSelection === "url" || replacementSelection === "media") && (
+												<input
+													className="border"
+													value={i.replacementMedia.url}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		replacementMedia: {
+																			...rule.replacementMedia,
+																			id: undefined,
+																			url: e.target.value,
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											)}
 											<button
 												type="button"
 												className="hover:cursor-pointer"
