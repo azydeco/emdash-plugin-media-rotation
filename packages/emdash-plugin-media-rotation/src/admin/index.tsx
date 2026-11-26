@@ -186,17 +186,16 @@ export function RulesPage() {
 								<div className="flex w-full flex-col gap-4">
 									<div className="flex justify-end">
 										<div className="flex gap-4">
-											<span>Enabled</span>
-											<input
-												type="checkbox"
+											<Checkbox
+												label="Enabled"
 												checked={i.enabled}
-												onChange={(e) => {
+												onCheckedChange={(e) => {
 													setUnsavedRules(true);
 													const newRules = rules.map((rule) =>
 														rule.id === i.id
 															? {
 																	...rule,
-																	enabled: e.target.checked,
+																	enabled: e.valueOf(),
 																	updatedAt: new Date().toISOString(),
 																}
 															: rule,
@@ -258,12 +257,11 @@ export function RulesPage() {
 										</div>
 									</div>
 									<div className="flex gap-4">
-										<span>Annual</span>
-										<input
-											type="checkbox"
+										<Checkbox
+											label="Annual"
 											checked={i.schedule.recurrence === "annual"}
-											onChange={(e) => {
-												const recurrenceType: RecurrenceType = e.target.checked ? "annual" : "none";
+											onCheckedChange={(e) => {
+												const recurrenceType: RecurrenceType = e.valueOf() ? "annual" : "none";
 												setUnsavedRules(true);
 												const newRules = rules.map((rule) =>
 													rule.id === i.id
