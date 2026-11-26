@@ -1,4 +1,4 @@
-import { Select, Input, Checkbox } from "@cloudflare/kumo";
+import { Select, Input, Checkbox, DatePicker } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
@@ -279,19 +279,20 @@ export function RulesPage() {
 											}}
 										/>
 									</div>
-									<div className="grid grid-cols-2 gap-4">
+									<div className="grid grid-cols-3 gap-4">
 										{/* Emdash Media Library or site path/URL */}
 										<Select
 											label="Target"
-											className="w-50"
+											className="w-50 col-span-1"
 											value={targetSelection}
 											onValueChange={(t) => setTargetSelection(t ?? "url")}
 											items={{ url: "URL", media: "Emdash Media Library", svgClass: "SVG Class" }}
 										/>
-										<div className="flex gap-4">
+										<div className="flex col-span-2 w-full gap-4">
 											{(targetSelection === "url" || targetSelection === "media") && (
 												<Input
-													className="border"
+													label=" "
+													className="flex w-full"
 													value={i.targetMedia.url}
 													onChange={(e) => {
 														setUnsavedRules(true);
@@ -325,7 +326,8 @@ export function RulesPage() {
 											)}
 											{targetSelection === "svgClass" && (
 												<Input
-													className="border"
+													label=" "
+													className="flex w-full"
 													value={i.targetMedia.className}
 													onChange={(e) => {
 														setUnsavedRules(true);
@@ -346,19 +348,18 @@ export function RulesPage() {
 												/>
 											)}
 										</div>
-									</div>
-									<div className="grid grid-cols-2 gap-4">
 										<Select
 											label="Replacement"
-											className="w-50"
+											className="w-50 col-span-1"
 											value={replacementSelection}
 											onValueChange={(t) => setReplacementSelection(t ?? "url")}
 											items={{ url: "URL", media: "Emdash Media Library" }}
 										/>
-										<div className="flex gap-4">
+										<div className="flex col-span-2 w-full gap-4">
 											{(replacementSelection === "url" || replacementSelection === "media") && (
 												<Input
-													className="border"
+													label=" "
+													className=""
 													value={i.replacementMedia.url}
 													onChange={(e) => {
 														setUnsavedRules(true);
