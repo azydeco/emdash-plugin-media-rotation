@@ -1,4 +1,4 @@
-import { Select } from "@cloudflare/kumo";
+import { Select, Input, Checkbox } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
@@ -325,31 +325,30 @@ export function RulesPage() {
 													Pick from media library
 												</button>
 											)}
+											{targetSelection === "svgClass" && (
+												<input
+													className="border"
+													value={i.targetMedia.className}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		targetMedia: {
+																			...rule.targetMedia,
+																			className: e.target.value,
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											)}
 										</div>
 									</div>
-									{/* <div className="flex gap-4">
-										<span>SVG class</span>
-										<input
-											className="border"
-											value={i.targetMedia.className}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																targetMedia: {
-																	...rule.targetMedia,
-																	className: e.target.value,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-									</div> */}
 									<div className="grid grid-cols-2 gap-4">
 										<Select
 											label="Replacement"
