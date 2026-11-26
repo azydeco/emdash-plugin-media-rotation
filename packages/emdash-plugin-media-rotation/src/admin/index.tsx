@@ -131,7 +131,6 @@ export function RulesPage() {
 					Save
 				</button>
 			</div>
-			{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
 			<div className="flex gap-4">
 				<span>Sort by priority</span>
 				<select
@@ -150,6 +149,7 @@ export function RulesPage() {
 					<option value="asc">Ascending</option>
 					<option value="desc">Descending</option>
 				</select>
+				{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
 			</div>
 			{rules &&
 				rules.length > 0 &&
