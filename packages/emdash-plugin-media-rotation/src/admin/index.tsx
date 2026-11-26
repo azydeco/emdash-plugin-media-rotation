@@ -164,7 +164,7 @@ export function RulesPage() {
 							<div className="border flex gap-4 p-4">
 								<div className="flex flex-col gap-4">
 									<span>Priority</span>
-									<input
+									<Input
 										className="border"
 										type="number"
 										value={i.priority}
@@ -292,7 +292,7 @@ export function RulesPage() {
 										/>
 										<div className="flex gap-4">
 											{(targetSelection === "url" || targetSelection === "media") && (
-												<input
+												<Input
 													className="border"
 													value={i.targetMedia.url}
 													onChange={(e) => {
@@ -326,7 +326,7 @@ export function RulesPage() {
 												</button>
 											)}
 											{targetSelection === "svgClass" && (
-												<input
+												<Input
 													className="border"
 													value={i.targetMedia.className}
 													onChange={(e) => {
@@ -359,7 +359,7 @@ export function RulesPage() {
 										/>
 										<div className="flex gap-4">
 											{(replacementSelection === "url" || replacementSelection === "media") && (
-												<input
+												<Input
 													className="border"
 													value={i.replacementMedia.url}
 													onChange={(e) => {
