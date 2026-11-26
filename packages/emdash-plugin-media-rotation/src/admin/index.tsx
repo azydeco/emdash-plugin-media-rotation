@@ -1,4 +1,4 @@
-import { Select, Input, Checkbox, DatePicker } from "@cloudflare/kumo";
+import { Select, Input, Checkbox, DatePicker, Button } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
@@ -119,17 +119,17 @@ export function RulesPage() {
 		<section className="space-y-4">
 			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
 			<div className="flex gap-4 justify-between">
-				<button
+				<Button
 					className="hover:cursor-pointer"
 					onClick={() => {
 						addRule();
 					}}
 				>
 					Add a new rule
-				</button>
-				<button className="hover:cursor-pointer" onClick={() => saveRules()}>
+				</Button>
+				<Button className="hover:cursor-pointer" onClick={() => saveRules()}>
 					Save
-				</button>
+				</Button>
 			</div>
 			<div className="flex gap-4">
 				<span>Sort by priority</span>
@@ -231,53 +231,55 @@ export function RulesPage() {
 												}}
 											/>
 										</div>
-										<div className="flex gap-4">
-											<span>To</span>
-											<input
-												className="border"
-												type="datetime-local"
-												value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
-												onChange={(e) => {
-													setUnsavedRules(true);
-													const newRules = rules.map((rule) =>
-														rule.id === i.id
-															? {
-																	...rule,
-																	schedule: {
-																		...rule.schedule,
-																		endDate: new Date(e.target.value).toISOString(),
-																	},
-																	updatedAt: new Date().toISOString(),
-																}
-															: rule,
-													);
-													setRules(newRules);
-												}}
-											/>
+										<div className="flex justify-between gap-4">
+											<div className="flex gap-4">
+												<span>To</span>
+												<input
+													className="border"
+													type="datetime-local"
+													value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		schedule: {
+																			...rule.schedule,
+																			endDate: new Date(e.target.value).toISOString(),
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											</div>
+											<div className="flex gap-4">
+												<Checkbox
+													label="Annual"
+													checked={i.schedule.recurrence === "annual"}
+													onCheckedChange={(e) => {
+														const recurrenceType: RecurrenceType = e.valueOf() ? "annual" : "none";
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		schedule: {
+																			...rule.schedule,
+																			recurrence: recurrenceType,
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											</div>
 										</div>
-									</div>
-									<div className="flex gap-4">
-										<Checkbox
-											label="Annual"
-											checked={i.schedule.recurrence === "annual"}
-											onCheckedChange={(e) => {
-												const recurrenceType: RecurrenceType = e.valueOf() ? "annual" : "none";
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																schedule: {
-																	...rule.schedule,
-																	recurrence: recurrenceType,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
 									</div>
 									<div className="grid grid-cols-3 gap-4">
 										{/* Emdash Media Library or site path/URL */}
@@ -314,7 +316,7 @@ export function RulesPage() {
 												/>
 											)}
 											{targetSelection === "media" && (
-												<button
+												<Button
 													type="button"
 													className="hover:cursor-pointer"
 													onClick={() => {
@@ -322,7 +324,7 @@ export function RulesPage() {
 													}}
 												>
 													Pick from media library
-												</button>
+												</Button>
 											)}
 											{targetSelection === "svgClass" && (
 												<Input
@@ -381,7 +383,7 @@ export function RulesPage() {
 												/>
 											)}
 											{replacementSelection === "media" && (
-												<button
+												<Button
 													type="button"
 													className="hover:cursor-pointer"
 													onClick={() => {
@@ -389,7 +391,7 @@ export function RulesPage() {
 													}}
 												>
 													Pick from media library
-												</button>
+												</Button>
 											)}
 										</div>
 									</div>
