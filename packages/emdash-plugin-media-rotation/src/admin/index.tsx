@@ -1,8 +1,9 @@
 import { Select, Input, Checkbox, DatePicker, Button } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
+import { cn } from "cn";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
-import { Trash } from "lucide-react";
+import { CircleCheck, CirclePause, Trash } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule, RecurrenceType } from "../types";
@@ -182,6 +183,8 @@ export function RulesPage() {
 											setRules(newRules);
 										}}
 									/>
+									<CircleCheck />
+									{!i.enabled && <CirclePause />}
 								</div>
 								<div className="flex w-full flex-col gap-4">
 									<div className="flex justify-end">
