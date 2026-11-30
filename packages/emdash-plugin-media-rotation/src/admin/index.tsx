@@ -183,12 +183,14 @@ export function RulesPage() {
 											setRules(newRules);
 										}}
 									/>
-									{i.enabled && <CircleCheck className="h-full w-full" />}
-									{!i.enabled && <CirclePause className="h-full w-full" />}
+									<div>
+										{i.enabled && <CircleCheck className="h-full w-full" />}
+										{!i.enabled && <CirclePause className="h-full w-full" />}
+									</div>
 								</div>
 								<div className="flex w-full flex-col gap-4">
 									<div className="flex justify-end">
-										<div className="flex gap-4">
+										<div className="flex flex-col gap-4">
 											<Checkbox
 												label="Enabled"
 												checked={i.enabled}
@@ -199,6 +201,27 @@ export function RulesPage() {
 															? {
 																	...rule,
 																	enabled: e.valueOf(),
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+											<Checkbox
+												label="Annual"
+												checked={i.schedule.recurrence === "annual"}
+												onCheckedChange={(e) => {
+													const recurrenceType: RecurrenceType = e.valueOf() ? "annual" : "none";
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	schedule: {
+																		...rule.schedule,
+																		recurrence: recurrenceType,
+																	},
 																	updatedAt: new Date().toISOString(),
 																}
 															: rule,
@@ -259,29 +282,7 @@ export function RulesPage() {
 													}}
 												/>
 											</div>
-											<div className="flex gap-4">
-												<Checkbox
-													label="Annual"
-													checked={i.schedule.recurrence === "annual"}
-													onCheckedChange={(e) => {
-														const recurrenceType: RecurrenceType = e.valueOf() ? "annual" : "none";
-														setUnsavedRules(true);
-														const newRules = rules.map((rule) =>
-															rule.id === i.id
-																? {
-																		...rule,
-																		schedule: {
-																			...rule.schedule,
-																			recurrence: recurrenceType,
-																		},
-																		updatedAt: new Date().toISOString(),
-																	}
-																: rule,
-														);
-														setRules(newRules);
-													}}
-												/>
-											</div>
+											<div className="flex gap-4"></div>
 										</div>
 									</div>
 									<div className="grid grid-cols-3 gap-4">
@@ -293,7 +294,7 @@ export function RulesPage() {
 											onValueChange={(t) => setTargetSelection(t ?? "url")}
 											items={{ url: "URL", media: "Emdash Media Library", svgClass: "SVG Class" }}
 										/>
-										<div className="flex col-span-2 w-full gap-4">
+										<div className="flex items-end col-span-2 w-full gap-4">
 											{(targetSelection === "url" || targetSelection === "media") && (
 												<Input
 													className="flex w-full"
@@ -358,7 +359,7 @@ export function RulesPage() {
 											onValueChange={(t) => setReplacementSelection(t ?? "url")}
 											items={{ url: "URL", media: "Emdash Media Library" }}
 										/>
-										<div className="flex col-span-2 w-full gap-4">
+										<div className="flex items-end col-span-2 w-full gap-4">
 											{(replacementSelection === "url" || replacementSelection === "media") && (
 												<InputArea
 													className="flex w-full"
