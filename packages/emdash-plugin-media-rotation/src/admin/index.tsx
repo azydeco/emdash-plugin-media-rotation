@@ -394,6 +394,9 @@ export function RulesPage() {
 												</Button>
 											)}
 										</div>
+										<div className="">
+											<img src={i.replacementMedia.url} alt="" className="" />
+										</div>
 									</div>
 									<div className="flex justify-end">
 										<Trash
