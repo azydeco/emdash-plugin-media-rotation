@@ -1,4 +1,4 @@
-import { Select, Input, Checkbox, DatePicker, Button } from "@cloudflare/kumo";
+import { Select, Input, Checkbox, DatePicker, Button, InputArea } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import { cn } from "cn";
 import type { PluginAdminExports } from "emdash";
@@ -183,7 +183,7 @@ export function RulesPage() {
 											setRules(newRules);
 										}}
 									/>
-									<CircleCheck />
+									{i.enabled && <CircleCheck />}
 									{!i.enabled && <CirclePause />}
 								</div>
 								<div className="flex w-full flex-col gap-4">
@@ -362,7 +362,7 @@ export function RulesPage() {
 										/>
 										<div className="flex col-span-2 w-full gap-4">
 											{(replacementSelection === "url" || replacementSelection === "media") && (
-												<Input
+												<InputArea
 													label=" "
 													className=""
 													value={i.replacementMedia.url}
