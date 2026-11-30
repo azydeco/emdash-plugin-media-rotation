@@ -183,8 +183,8 @@ export function RulesPage() {
 											setRules(newRules);
 										}}
 									/>
-									{i.enabled && <CircleCheck />}
-									{!i.enabled && <CirclePause />}
+									{i.enabled && <CircleCheck className="h-full w-full" />}
+									{!i.enabled && <CirclePause className="h-full w-full" />}
 								</div>
 								<div className="flex w-full flex-col gap-4">
 									<div className="flex justify-end">
