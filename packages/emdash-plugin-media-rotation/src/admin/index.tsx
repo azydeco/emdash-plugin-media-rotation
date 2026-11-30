@@ -361,7 +361,7 @@ export function RulesPage() {
 										<div className="flex col-span-2 w-full gap-4">
 											{(replacementSelection === "url" || replacementSelection === "media") && (
 												<InputArea
-													className=""
+													className="flex w-full"
 													value={i.replacementMedia.url}
 													onChange={(e) => {
 														setUnsavedRules(true);
