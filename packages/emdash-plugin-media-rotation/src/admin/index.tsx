@@ -3,7 +3,7 @@ import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import { cn } from "cn";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
-import { CircleCheck, CirclePause, Trash } from "lucide-react";
+import { CircleCheck, CirclePause, Trash, Image } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule, RecurrenceType } from "../types";
@@ -296,7 +296,6 @@ export function RulesPage() {
 										<div className="flex col-span-2 w-full gap-4">
 											{(targetSelection === "url" || targetSelection === "media") && (
 												<Input
-													label=" "
 													className="flex w-full"
 													value={i.targetMedia.url}
 													onChange={(e) => {
@@ -326,12 +325,11 @@ export function RulesPage() {
 														pickMedia(i.id, "targetMedia");
 													}}
 												>
-													Pick from media library
+													<Image />
 												</Button>
 											)}
 											{targetSelection === "svgClass" && (
 												<Input
-													label=" "
 													className="flex w-full"
 													value={i.targetMedia.className}
 													onChange={(e) => {
@@ -363,7 +361,6 @@ export function RulesPage() {
 										<div className="flex col-span-2 w-full gap-4">
 											{(replacementSelection === "url" || replacementSelection === "media") && (
 												<InputArea
-													label=" "
 													className=""
 													value={i.replacementMedia.url}
 													onChange={(e) => {
@@ -393,7 +390,7 @@ export function RulesPage() {
 														pickMedia(i.id, "replacementMedia");
 													}}
 												>
-													Pick from media library
+													<Image />
 												</Button>
 											)}
 										</div>
