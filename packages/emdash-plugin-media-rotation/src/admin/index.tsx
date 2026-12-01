@@ -193,7 +193,58 @@ export function RulesPage() {
 									</div> */}
 								</div>
 								<div className="flex w-full flex-col gap-4">
-									<div className="flex justify-end">
+									<div className="flex w-full justify-between gap-4">
+										<div className="grid w-full grid-cols-2 gap-4">
+											{/* Date inputs */}
+											<div className="flex gap-4">
+												<span className="flex items-center">From</span>
+												<input
+													className="border"
+													type="datetime-local"
+													value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		schedule: {
+																			...rule.schedule,
+																			startDate: new Date(e.target.value).toISOString(),
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											</div>
+											<div className="flex gap-4">
+												<span className="flex items-center">To</span>
+												<input
+													className="border"
+													type="datetime-local"
+													value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		schedule: {
+																			...rule.schedule,
+																			endDate: new Date(e.target.value).toISOString(),
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											</div>
+										</div>
 										<div className="flex flex-col gap-4">
 											<Checkbox
 												label="Enabled"
@@ -233,60 +284,6 @@ export function RulesPage() {
 													setRules(newRules);
 												}}
 											/>
-										</div>
-									</div>
-									<div className="grid grid-cols-2 gap-4">
-										{/* Date inputs */}
-										<div className="flex gap-4">
-											<span>From</span>
-											<input
-												className="border"
-												type="datetime-local"
-												value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
-												onChange={(e) => {
-													setUnsavedRules(true);
-													const newRules = rules.map((rule) =>
-														rule.id === i.id
-															? {
-																	...rule,
-																	schedule: {
-																		...rule.schedule,
-																		startDate: new Date(e.target.value).toISOString(),
-																	},
-																	updatedAt: new Date().toISOString(),
-																}
-															: rule,
-													);
-													setRules(newRules);
-												}}
-											/>
-										</div>
-										<div className="flex justify-between gap-4">
-											<div className="flex gap-4">
-												<span>To</span>
-												<input
-													className="border"
-													type="datetime-local"
-													value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
-													onChange={(e) => {
-														setUnsavedRules(true);
-														const newRules = rules.map((rule) =>
-															rule.id === i.id
-																? {
-																		...rule,
-																		schedule: {
-																			...rule.schedule,
-																			endDate: new Date(e.target.value).toISOString(),
-																		},
-																		updatedAt: new Date().toISOString(),
-																	}
-																: rule,
-														);
-														setRules(newRules);
-													}}
-												/>
-											</div>
-											<div className="flex gap-4"></div>
 										</div>
 									</div>
 									<div className="grid grid-cols-3 gap-4">
