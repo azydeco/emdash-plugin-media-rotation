@@ -128,6 +128,7 @@ export function RulesPage() {
 				>
 					Add a new rule
 				</Button>
+				{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
 				<Button className="hover:cursor-pointer" onClick={() => saveRules()}>
 					Save
 				</Button>
@@ -150,7 +151,6 @@ export function RulesPage() {
 					<option value="asc">Ascending</option>
 					<option value="desc">Descending</option>
 				</select>
-				{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
 			</div>
 			{rules &&
 				rules.length > 0 &&
