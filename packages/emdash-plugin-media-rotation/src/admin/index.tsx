@@ -164,29 +164,33 @@ export function RulesPage() {
 						<form>
 							<div className="border flex gap-4 p-4">
 								<div className="flex flex-col gap-4">
-									<span>Priority</span>
-									<Input
-										className="border"
-										type="number"
-										value={i.priority}
-										onChange={(e) => {
-											setUnsavedRules(true);
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															priority: e.target.valueAsNumber,
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
+									<div className="flex gap-4">
+										<span className="flex items-center">Priority</span>
+										<Input
+											type="number"
+											value={i.priority}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																priority: e.target.valueAsNumber,
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
 									<div>
 										{i.enabled && <CircleCheck className="h-full w-full" />}
 										{!i.enabled && <CirclePause className="h-full w-full" />}
 									</div>
+									{/* <div className="">
+										<img src={i.replacementMedia.url} alt="" className="" />
+									</div> */}
 								</div>
 								<div className="flex w-full flex-col gap-4">
 									<div className="flex justify-end">
@@ -394,9 +398,6 @@ export function RulesPage() {
 													<Image />
 												</Button>
 											)}
-										</div>
-										<div className="">
-											<img src={i.replacementMedia.url} alt="" className="" />
 										</div>
 									</div>
 									<div className="flex justify-end">
