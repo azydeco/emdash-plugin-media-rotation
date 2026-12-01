@@ -163,7 +163,7 @@ export function RulesPage() {
 							)}
 						<form>
 							<div className="border flex gap-4 p-4">
-								<div className="flex flex-col gap-4">
+								<div className="flex flex-col w-1/4 gap-4">
 									<div className="flex gap-4">
 										<span className="flex items-center">Priority</span>
 										<Input
@@ -184,9 +184,9 @@ export function RulesPage() {
 											}}
 										/>
 									</div>
-									<div>
-										{i.enabled && <CircleCheck className="h-full w-full" />}
-										{!i.enabled && <CirclePause className="h-full w-full" />}
+									<div className="flex justify-center">
+										{i.enabled && <CircleCheck className="w-24 h-24" />}
+										{!i.enabled && <CirclePause className="w-24 h-24" />}
 									</div>
 									{/* <div className="">
 										<img src={i.replacementMedia.url} alt="" className="" />
@@ -354,13 +354,12 @@ export function RulesPage() {
 											)}
 										</div>
 										<Select
-											label="Replacement"
 											className="w-50 col-span-1"
 											value={replacementSelection}
 											onValueChange={(t) => setReplacementSelection(t ?? "url")}
 											items={{ url: "URL", media: "Emdash Media Library" }}
 										/>
-										<div className="flex items-end col-span-2 w-full gap-4">
+										<div className="flex col-span-2 w-full gap-4">
 											{(replacementSelection === "url" || replacementSelection === "media") && (
 												<InputArea
 													className="flex w-full"
