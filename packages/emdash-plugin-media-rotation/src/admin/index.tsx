@@ -167,6 +167,7 @@ export function RulesPage() {
 									<div className="flex gap-4">
 										<span className="flex items-center">Priority</span>
 										<Input
+											className="w-20"
 											type="number"
 											value={i.priority}
 											onChange={(e) => {
