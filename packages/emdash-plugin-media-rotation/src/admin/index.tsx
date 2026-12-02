@@ -128,7 +128,9 @@ export function RulesPage() {
 				>
 					Add a new rule
 				</Button>
-				{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
+				{unsavedRules && (
+					<div className="flex items-center">Unsaved changes have been made to your rules</div>
+				)}
 				<Button className="hover:cursor-pointer" onClick={() => saveRules()}>
 					Save
 				</Button>
