@@ -293,7 +293,7 @@ export function RulesPage() {
 											/>
 										</div>
 									</div>
-									<div className="grid grid-cols-3 gap-4">
+									<div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
 										{/* Emdash Media Library or site path/URL */}
 										<span className="flex col-span-1 w-full gap-4">Target</span>
 										<div className="flex col-span-2"></div>
