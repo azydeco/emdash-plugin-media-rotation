@@ -14,6 +14,7 @@ export interface MediaRotationRule {
 		className?: string;
 		type: TargetType; // 'image' | 'pdf'
 		scope: "all" | "content" | "theme"; // Target application scope
+		targetSelection?: "url" | "media" | "svgClass";
 	};
 
 	// Schedule Configuration
@@ -29,6 +30,7 @@ export interface MediaRotationRule {
 		id?: string; // Emdash Media Library ID
 		url: string; // Target asset replacement path
 		altText?: string; // Optional accessible alt text override
+		replacementSelection?: "url" | "media";
 	};
 
 	createdAt: string;

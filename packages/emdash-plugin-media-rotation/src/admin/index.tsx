@@ -20,8 +20,6 @@ export function RulesPage() {
 		ruleId: string;
 		field: MediaField;
 	} | null>(null);
-	const [targetSelection, setTargetSelection] = useState("url");
-	const [replacementSelection, setReplacementSelection] = useState("url");
 
 	const load = useCallback(async () => {
 		try {
@@ -54,6 +52,7 @@ export function RulesPage() {
 				className: "",
 				type: "image",
 				scope: "all",
+				targetSelection: "url",
 			},
 			schedule: {
 				startDate: new Date().toISOString(),
@@ -63,6 +62,7 @@ export function RulesPage() {
 			},
 			replacementMedia: {
 				url: "",
+				replacementSelection: "url",
 			},
 			createdAt: new Date().toISOString(),
 			updatedAt: new Date().toISOString(),
@@ -189,8 +189,12 @@ export function RulesPage() {
 										{i.enabled && <CircleCheck className="w-24 h-24" />}
 										{!i.enabled && <CirclePause className="w-24 h-24" />}
 									</div>
-									{/* <div className="">
-										<img src={i.replacementMedia.url} alt="" className="" />
+									{/* <div className="flex">
+										<img
+											src={i.replacementMedia.url}
+											alt="Replacement preview"
+											className="flex h-1/2"
+										/>
 									</div> */}
 								</div>
 								<div className="flex w-full flex-col gap-4">
@@ -293,12 +297,28 @@ export function RulesPage() {
 										<div className="flex col-span-2"></div>
 										<Select
 											className="w-50 col-span-1"
-											value={targetSelection}
-											onValueChange={(t) => setTargetSelection(t ?? "url")}
+											value={i.targetMedia.targetSelection || "media"}
+											onValueChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																targetMedia: {
+																	...rule.targetMedia,
+																	targetSelection: e ?? undefined,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
 											items={{ url: "URL", media: "Emdash Media Library", svgClass: "SVG Class" }}
 										/>
 										<div className="flex items-end col-span-2 w-full gap-4">
-											{(targetSelection === "url" || targetSelection === "media") && (
+											{(i.targetMedia.targetSelection === "url" ||
+												i.targetMedia.targetSelection === "media") && (
 												<Input
 													className="flex w-full"
 													value={i.targetMedia.url}
@@ -321,7 +341,7 @@ export function RulesPage() {
 													}}
 												/>
 											)}
-											{targetSelection === "media" && (
+											{i.targetMedia.targetSelection === "media" && (
 												<Button
 													type="button"
 													className="hover:cursor-pointer"
@@ -332,7 +352,7 @@ export function RulesPage() {
 													<Image />
 												</Button>
 											)}
-											{targetSelection === "svgClass" && (
+											{i.targetMedia.targetSelection === "svgClass" && (
 												<Input
 													className="flex w-full"
 													value={i.targetMedia.className}
@@ -359,12 +379,29 @@ export function RulesPage() {
 										<div className="flex col-span-2"></div>
 										<Select
 											className="w-50 col-span-1"
-											value={replacementSelection}
-											onValueChange={(t) => setReplacementSelection(t ?? "url")}
+											value={i.replacementMedia.replacementSelection || "media"}
+											onValueChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																replacementMedia: {
+																	...rule.replacementMedia,
+																	id: undefined,
+																	replacementSelection: e ?? undefined,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
 											items={{ url: "URL", media: "Emdash Media Library" }}
 										/>
 										<div className="flex col-span-2 w-full gap-4">
-											{(replacementSelection === "url" || replacementSelection === "media") && (
+											{(i.replacementMedia.replacementSelection === "url" ||
+												i.replacementMedia.replacementSelection === "media") && (
 												<InputArea
 													className="flex w-full"
 													value={i.replacementMedia.url}
@@ -387,7 +424,7 @@ export function RulesPage() {
 													}}
 												/>
 											)}
-											{replacementSelection === "media" && (
+											{i.replacementMedia.replacementSelection === "media" && (
 												<Button
 													type="button"
 													className="hover:cursor-pointer"
