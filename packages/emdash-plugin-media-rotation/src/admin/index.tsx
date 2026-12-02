@@ -200,7 +200,7 @@ export function RulesPage() {
 											<div className="flex gap-4">
 												<span className="flex items-center">From</span>
 												<input
-													className="border"
+													className="border px-2"
 													type="datetime-local"
 													value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
 													onChange={(e) => {
@@ -224,7 +224,7 @@ export function RulesPage() {
 											<div className="flex gap-4">
 												<span className="flex items-center">To</span>
 												<input
-													className="border"
+													className="border px-2"
 													type="datetime-local"
 													value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
 													onChange={(e) => {
