@@ -162,12 +162,12 @@ export function RulesPage() {
 								<div>Your target and replacement URLs are the same</div>
 							)}
 						<form>
-							<div className="border flex gap-4 p-4">
+							<div className="border flex w-full gap-4 p-4">
 								<div className="flex flex-col w-1/4 gap-4">
 									<div className="flex gap-4">
 										<span className="flex items-center">Priority</span>
 										<Input
-											className="w-20"
+											className="w-16"
 											type="number"
 											value={i.priority}
 											onChange={(e) => {
@@ -289,8 +289,9 @@ export function RulesPage() {
 									</div>
 									<div className="grid grid-cols-3 gap-4">
 										{/* Emdash Media Library or site path/URL */}
+										<span className="flex col-span-1 w-full gap-4">Target</span>
+										<div className="flex col-span-2"></div>
 										<Select
-											label="Target"
 											className="w-50 col-span-1"
 											value={targetSelection}
 											onValueChange={(t) => setTargetSelection(t ?? "url")}
@@ -354,6 +355,8 @@ export function RulesPage() {
 												/>
 											)}
 										</div>
+										<span className="flex col-span-1 w-full gap-4">Replacement</span>
+										<div className="flex col-span-2"></div>
 										<Select
 											className="w-50 col-span-1"
 											value={replacementSelection}
