@@ -200,8 +200,8 @@ export function RulesPage() {
 									</div> */}
 								</div>
 								<div className="flex w-full flex-col gap-4">
-									<div className="flex w-full justify-between gap-4">
-										<div className="grid w-full grid-cols-2 gap-4">
+									<div className="flex flex-col lg:flex-row  w-full justify-between gap-4">
+										<div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-4">
 											{/* Date inputs */}
 											<div className="flex gap-4">
 												<span className="flex items-center">From</span>
