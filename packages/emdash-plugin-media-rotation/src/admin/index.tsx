@@ -192,11 +192,13 @@ export function RulesPage() {
 										{!i.enabled && <CirclePause className="w-24 h-24" />}
 									</div>
 									<div className="flex justify-center">
-										<img
-											src={i.replacementMedia.url}
-											alt="Replacement preview"
-											className="flex w-28 h-28"
-										/>
+										{i.replacementMedia.url && i.replacementMedia.url.length > 0 && (
+											<img
+												src={i.replacementMedia.url}
+												alt="Replacement preview"
+												className="flex w-28 h-28"
+											/>
+										)}
 									</div>
 								</div>
 								<div className="flex w-full flex-col gap-4">
