@@ -121,6 +121,7 @@ export function RulesPage() {
 			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
 			<div className="flex gap-4 justify-between">
 				<Button
+					variant="primary"
 					className="hover:cursor-pointer"
 					onClick={() => {
 						addRule();
@@ -128,12 +129,19 @@ export function RulesPage() {
 				>
 					Add a new rule
 				</Button>
-				{unsavedRules && (
-					<div className="flex items-center">Unsaved changes have been made to your rules</div>
-				)}
-				<Button className="hover:cursor-pointer" onClick={() => saveRules()}>
-					Save
-				</Button>
+				<div className="flex gap-4">
+					{unsavedRules && (
+						<div className="flex items-center">Unsaved changes have been made to your rules</div>
+					)}
+					<Button
+						variant="primary"
+						disabled={!unsavedRules}
+						className="hover:cursor-pointer"
+						onClick={() => saveRules()}
+					>
+						Save
+					</Button>
+				</div>
 			</div>
 			<div className="flex gap-4">
 				<span>Sort by priority</span>
