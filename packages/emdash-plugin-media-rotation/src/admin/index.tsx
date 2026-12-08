@@ -1,6 +1,5 @@
-import { Select, Input, Checkbox, DatePicker, Button, InputArea } from "@cloudflare/kumo";
+import { Select, Input, Checkbox, Button, InputArea } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
-import { cn } from "cn";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
 import { CircleCheck, CirclePause, Trash, Image } from "lucide-react";
