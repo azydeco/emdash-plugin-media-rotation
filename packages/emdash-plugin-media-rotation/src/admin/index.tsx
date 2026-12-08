@@ -1,7 +1,8 @@
+import { Select, Input, Checkbox, Button, InputArea } from "@cloudflare/kumo";
 import { MediaPickerModal, type MediaItem } from "@emdash-cms/admin";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch } from "emdash/plugin-utils";
-import { Trash } from "lucide-react";
+import { CircleCheck, CirclePause, Trash, Image } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 
 import { MediaRotationRule, RecurrenceType } from "../types";
@@ -50,6 +51,7 @@ export function RulesPage() {
 				className: "",
 				type: "image",
 				scope: "all",
+				targetSelection: "url",
 			},
 			schedule: {
 				startDate: new Date().toISOString(),
@@ -59,6 +61,7 @@ export function RulesPage() {
 			},
 			replacementMedia: {
 				url: "",
+				replacementSelection: "url",
 			},
 			createdAt: new Date().toISOString(),
 			updatedAt: new Date().toISOString(),
@@ -115,20 +118,27 @@ export function RulesPage() {
 	return (
 		<section className="space-y-4">
 			<h1 className="text-2xl font-semibold">Media Rotation Rules</h1>
-			<div className="flex gap-4">
-				<button
+			<div className="flex gap-4 justify-between">
+				<Button
+					variant="primary"
 					className="hover:cursor-pointer"
 					onClick={() => {
 						addRule();
 					}}
 				>
 					Add a new rule
-				</button>
-				<button className="hover:cursor-pointer" onClick={() => saveRules()}>
-					Save
-				</button>
+				</Button>
+				<div className="flex gap-4">
+					<Button
+						variant="primary"
+						disabled={!unsavedRules}
+						className="hover:cursor-pointer"
+						onClick={() => saveRules()}
+					>
+						Save
+					</Button>
+				</div>
 			</div>
-			{unsavedRules && <div>Unsaved changes have been made to your rules</div>}
 			<div className="flex gap-4">
 				<span>Sort by priority</span>
 				<select
@@ -158,203 +168,128 @@ export function RulesPage() {
 								<div>Your target and replacement URLs are the same</div>
 							)}
 						<form>
-							<div className="border flex gap-4 p-4">
-								<div className="flex flex-col gap-4">
-									<span>Priority</span>
-									<input
-										className="border"
-										type="number"
-										value={i.priority}
-										onChange={(e) => {
-											setUnsavedRules(true);
-											const newRules = rules.map((rule) =>
-												rule.id === i.id
-													? {
-															...rule,
-															priority: e.target.valueAsNumber,
-															updatedAt: new Date().toISOString(),
-														}
-													: rule,
-											);
-											setRules(newRules);
-										}}
-									/>
+							<div className="border flex w-full gap-4 p-4">
+								<div className="flex flex-col w-1/4 gap-4">
+									<div className="flex gap-4">
+										<span className="flex items-center">Priority</span>
+										<Input
+											className="w-16"
+											type="number"
+											value={i.priority}
+											onChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																priority: e.target.valueAsNumber,
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+										/>
+									</div>
+									<div className="flex justify-center">
+										{i.enabled && <CircleCheck className="w-24 h-24" />}
+										{!i.enabled && <CirclePause className="w-24 h-24" />}
+									</div>
+									<div className="flex justify-center">
+										{i.replacementMedia.url && i.replacementMedia.url.length > 0 && (
+											<img
+												src={i.replacementMedia.url}
+												alt="Replacement preview"
+												className="flex w-28 h-28"
+											/>
+										)}
+									</div>
 								</div>
 								<div className="flex w-full flex-col gap-4">
-									<div className="flex gap-4">
-										{/* Date inputs */}
-										<span>From</span>
-										<input
-											className="border"
-											type="datetime-local"
-											value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																schedule: {
-																	...rule.schedule,
-																	startDate: new Date(e.target.value).toISOString(),
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-										<span>To</span>
-										<input
-											className="border"
-											type="datetime-local"
-											value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																schedule: {
-																	...rule.schedule,
-																	endDate: new Date(e.target.value).toISOString(),
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-									</div>
-									<div className="flex gap-4">
-										<span>Annual</span>
-										<input
-											type="checkbox"
-											checked={i.schedule.recurrence === "annual"}
-											onChange={(e) => {
-												const recurrenceType: RecurrenceType = e.target.checked ? "annual" : "none";
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																schedule: {
-																	...rule.schedule,
-																	recurrence: recurrenceType,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-									</div>
-									<div className="flex gap-4">
-										<span>Target</span>
-										{/* Emdash Media Library or site path/URL */}
-										<input
-											className="border"
-											value={i.targetMedia.url}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																targetMedia: {
-																	...rule.targetMedia,
-																	id: undefined,
-																	url: e.target.value,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-										<button
-											type="button"
-											className="hover:cursor-pointer"
-											onClick={() => {
-												pickMedia(i.id, "targetMedia");
-											}}
-										>
-											Pick from media library
-										</button>
-									</div>
-									<div className="flex gap-4">
-										<span>SVG class</span>
-										<input
-											className="border"
-											value={i.targetMedia.className}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																targetMedia: {
-																	...rule.targetMedia,
-																	className: e.target.value,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-									</div>
-									<div className="flex gap-4">
-										<span>Replacement URL</span>
-										<input
-											className="border"
-											value={i.replacementMedia.url}
-											onChange={(e) => {
-												setUnsavedRules(true);
-												const newRules = rules.map((rule) =>
-													rule.id === i.id
-														? {
-																...rule,
-																replacementMedia: {
-																	...rule.replacementMedia,
-																	id: undefined,
-																	url: e.target.value,
-																},
-																updatedAt: new Date().toISOString(),
-															}
-														: rule,
-												);
-												setRules(newRules);
-											}}
-										/>
-										<button
-											type="button"
-											className="hover:cursor-pointer"
-											onClick={() => {
-												pickMedia(i.id, "replacementMedia");
-											}}
-										>
-											Pick from media library
-										</button>
-									</div>
-									<div className="flex justify-between">
-										<div className="flex gap-4">
-											<span>Enabled</span>
-											<input
-												type="checkbox"
+									<div className="flex flex-col lg:flex-row  w-full justify-between gap-4">
+										<div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-4">
+											{/* Date inputs */}
+											<div className="flex gap-4">
+												<span className="flex items-center">From</span>
+												<input
+													className="border px-2"
+													type="datetime-local"
+													value={new Date(i.schedule.startDate).toISOString().slice(0, 16)}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		schedule: {
+																			...rule.schedule,
+																			startDate: new Date(e.target.value).toISOString(),
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											</div>
+											<div className="flex gap-4">
+												<span className="flex items-center">To</span>
+												<input
+													className="border px-2"
+													type="datetime-local"
+													value={new Date(i.schedule.endDate).toISOString().slice(0, 16)}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		schedule: {
+																			...rule.schedule,
+																			endDate: new Date(e.target.value).toISOString(),
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											</div>
+										</div>
+										<div className="flex flex-col gap-4">
+											<Checkbox
+												label="Enabled"
 												checked={i.enabled}
-												onChange={(e) => {
+												onCheckedChange={(e) => {
 													setUnsavedRules(true);
 													const newRules = rules.map((rule) =>
 														rule.id === i.id
 															? {
 																	...rule,
-																	enabled: e.target.checked,
+																	enabled: e.valueOf(),
+																	updatedAt: new Date().toISOString(),
+																}
+															: rule,
+													);
+													setRules(newRules);
+												}}
+											/>
+											<Checkbox
+												label="Annual"
+												checked={i.schedule.recurrence === "annual"}
+												onCheckedChange={(e) => {
+													const recurrenceType: RecurrenceType = e.valueOf() ? "annual" : "none";
+													setUnsavedRules(true);
+													const newRules = rules.map((rule) =>
+														rule.id === i.id
+															? {
+																	...rule,
+																	schedule: {
+																		...rule.schedule,
+																		recurrence: recurrenceType,
+																	},
 																	updatedAt: new Date().toISOString(),
 																}
 															: rule,
@@ -363,6 +298,154 @@ export function RulesPage() {
 												}}
 											/>
 										</div>
+									</div>
+									<div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+										{/* Emdash Media Library or site path/URL */}
+										<span className="flex col-span-1 w-full gap-4">Target</span>
+										<div className="flex col-span-2"></div>
+										<Select
+											className="w-50 col-span-1"
+											value={i.targetMedia.targetSelection || "media"}
+											onValueChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																targetMedia: {
+																	...rule.targetMedia,
+																	targetSelection: e ?? undefined,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+											items={{ url: "URL", media: "Emdash Media Library", svgClass: "SVG Class" }}
+										/>
+										<div className="flex items-end col-span-2 w-full gap-4">
+											{(i.targetMedia.targetSelection === "url" ||
+												i.targetMedia.targetSelection === "media") && (
+												<Input
+													className="flex w-full"
+													value={i.targetMedia.url}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		targetMedia: {
+																			...rule.targetMedia,
+																			id: undefined,
+																			url: e.target.value,
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											)}
+											{i.targetMedia.targetSelection === "media" && (
+												<Button
+													type="button"
+													className="hover:cursor-pointer"
+													onClick={() => {
+														pickMedia(i.id, "targetMedia");
+													}}
+												>
+													<Image />
+												</Button>
+											)}
+											{i.targetMedia.targetSelection === "svgClass" && (
+												<Input
+													className="flex w-full"
+													value={i.targetMedia.className}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		targetMedia: {
+																			...rule.targetMedia,
+																			className: e.target.value,
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											)}
+										</div>
+										<span className="flex col-span-1 w-full gap-4">Replacement</span>
+										<div className="flex col-span-2"></div>
+										<Select
+											className="w-50 col-span-1"
+											value={i.replacementMedia.replacementSelection || "media"}
+											onValueChange={(e) => {
+												setUnsavedRules(true);
+												const newRules = rules.map((rule) =>
+													rule.id === i.id
+														? {
+																...rule,
+																replacementMedia: {
+																	...rule.replacementMedia,
+																	id: undefined,
+																	replacementSelection: e ?? undefined,
+																},
+																updatedAt: new Date().toISOString(),
+															}
+														: rule,
+												);
+												setRules(newRules);
+											}}
+											items={{ url: "URL", media: "Emdash Media Library" }}
+										/>
+										<div className="flex col-span-2 w-full gap-4">
+											{(i.replacementMedia.replacementSelection === "url" ||
+												i.replacementMedia.replacementSelection === "media") && (
+												<InputArea
+													className="flex w-full"
+													value={i.replacementMedia.url}
+													onChange={(e) => {
+														setUnsavedRules(true);
+														const newRules = rules.map((rule) =>
+															rule.id === i.id
+																? {
+																		...rule,
+																		replacementMedia: {
+																			...rule.replacementMedia,
+																			id: undefined,
+																			url: e.target.value,
+																		},
+																		updatedAt: new Date().toISOString(),
+																	}
+																: rule,
+														);
+														setRules(newRules);
+													}}
+												/>
+											)}
+											{i.replacementMedia.replacementSelection === "media" && (
+												<Button
+													type="button"
+													className="hover:cursor-pointer"
+													onClick={() => {
+														pickMedia(i.id, "replacementMedia");
+													}}
+												>
+													<Image />
+												</Button>
+											)}
+										</div>
+									</div>
+									<div className="flex justify-end">
 										<Trash
 											className="hover:cursor-pointer"
 											onClick={() => {

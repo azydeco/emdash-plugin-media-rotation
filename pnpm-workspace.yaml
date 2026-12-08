@@ -8,12 +8,22 @@ allowBuilds:
 
 catalog:
   "@emdash-cms/admin": 1.5.0
-  "@emdash-cms/cloudflare": 1.6.0
+  "@emdash-cms/cloudflare": 1.7.1
   "@emdash-cms/plugin-cli": 0.13.4
-  "@emdash-cms/sandbox-workerd": 0.9.8
+  "@emdash-cms/sandbox-workerd": 0.9.10
   "@types/node": ^24.13.3
   astro: ^7.4.2
-  emdash: 1.6.0
+  emdash: 1.7.1
   react: 19.3.0
   react-dom: 19.3.0
   typescript: ^7.0.2
+
+minimumReleaseAgeExclude:
+  - '@emdash-cms/admin@1.7.1'
+  - '@emdash-cms/auth@1.7.1'
+  - '@emdash-cms/blocks@1.7.1'
+  - '@emdash-cms/cloudflare@1.7.1'
+  - '@emdash-cms/gutenberg-to-portable-text@1.7.1'
+  - '@emdash-cms/registry-verification@0.4.1'
+  - '@emdash-cms/sandbox-workerd@0.9.10'
+  - emdash@1.7.1
