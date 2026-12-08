@@ -4,10 +4,13 @@
 	"description": "Dynamic media schedule replacement plugin for Emdash CMS",
 	"keywords": [
 		"astro",
+		"azydeco",
 		"cms",
 		"emdash",
 		"emdash-plugin",
 		"media",
+		"native",
+		"replace",
 		"rotation",
 		"schedule"
 	],

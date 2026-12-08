@@ -1,6 +1,6 @@
 {
-	"name": "@example/emdash-plugin-example-listing",
-	"version": "0.1.1",
+	"name": "@azydeco/emdash-plugin-media-rotation-listing",
+	"version": "0.1.0",
 	"private": true,
 	"license": "MIT",
 	"files": [
