@@ -20,8 +20,17 @@ Unless a step says otherwise, **run every command in this guide from the plugin 
 ```bash
 cd packages/emdash-plugin-media-rotation   # starting from the repo root
 ```
+
+`pnpm pack` and `pnpm publish` act on the package in the current directory. From the repo root, they would pack the private workspace root (`emdash-plugin-shell`) instead of the plugin, so these commands must be run from `packages/emdash-plugin-media`:
+
+```bash
+pnpm pack --dry-run
+pnpm publish
+```
   
-`pnpm pack` and `pnpm publish` act on the package in the current directory. From the repo root, they would pack the private workspace root (`emdash-plugin-shell`) instead of the plugin. If you'd rather stay in the repo root, give each command the package directory with `-C`:
+
+
+If you'd rather stay in the repo root, give each command the package directory with `-C`:
 
 ```bash
 pnpm -C packages/emdash-plugin-media-rotation pack --dry-run
