@@ -130,9 +130,6 @@ export function RulesPage() {
 					Add a new rule
 				</Button>
 				<div className="flex gap-4">
-					{unsavedRules && (
-						<div className="flex items-center">Unsaved changes have been made to your rules</div>
-					)}
 					<Button
 						variant="primary"
 						disabled={!unsavedRules}
