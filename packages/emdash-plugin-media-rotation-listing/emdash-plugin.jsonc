@@ -1,19 +1,19 @@
 {
 	"$schema": "./node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
 
-	"slug": "emdash-plugin-sandboxed-example",
+	"slug": "emdash-plugin-media-rotation-listing",
 	"publisher": "did:plc:nfm27pwymsd5ntjlsaz3ivli",
 
-	"name": "Sandboxed Plugin Example",
-	"description": "An example sandboxed plugin for EmDash to be used or referred to when developing a new plugin",
-	"keywords": ["sandboxed", "azydeco", "example", "testing"],
+	"name": "Emdash Plugin Media Rotation Listing",
+	"description": "Native plugin that lets editors create media replacement rules from the admin UI to replace images by url or svg class",
+	"keywords": ["native", "azydeco", "emdash", "media", "replace"],
 	"sections": {
 		"description": { "file": "listing/description.md" },
 	},
 	"license": "MIT",
 	"author": { "name": "Azydeco Software Ltd", "url": "https://azydeco.com" },
 	"security": { "email": "tellmemore@azydeco.com" },
-	"repo": "https://github.com/azydeco/emdash-plugin-shell",
+	"repo": "https://github.com/azydeco/emdash-plugin-media-rotation",
 
 	// Trust contract — what runtime APIs the plugin asks for.
 	// Empty arrays mean no extra privileges beyond logging,

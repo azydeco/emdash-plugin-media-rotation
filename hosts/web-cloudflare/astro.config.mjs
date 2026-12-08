@@ -1,8 +1,8 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { examplePlugin } from "@azydeco/emdash-plugin-media-rotation";
+import sandboxedPlugin from "@azydeco/emdash-plugin-media-rotation-listing";
 import { d1, r2, sandbox } from "@emdash-cms/cloudflare";
-import sandboxedPlugin from "@example/emdash-plugin-example-listing";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 

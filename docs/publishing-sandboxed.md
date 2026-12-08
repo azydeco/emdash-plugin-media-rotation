@@ -6,7 +6,7 @@ Work through this list for every release of a sandboxed plugin. Each step is exp
 
 - [ ] The Atmosphere account exists, and `publisher` in `emdash-plugin.jsonc` is its DID (see [One-time setup](#one-time-setup)).
 - [ ] The release changes are merged to `main`, and your local `main` is checked out, clean and up to date with `origin`.
-- [ ] `version` is bumped in `packages/emdash-plugin-sandboxed-example/package.json`. Published versions can't be changed, so every publish needs a new version.
+- [ ] `version` is bumped in `packages/emdash-plugin-emdash-plugin-media-rotation-listing/package.json`. Published versions can't be changed, so every publish needs a new version.
 - [ ] `validate` and `bundle` pass without warnings (see [Check the bundle](#check-the-bundle)).
 - [ ] `whoami` shows the correct account as the active publisher.
 - [ ] Published with `publish`, and the labeler has approved the release (see [Publish](#publish)).
@@ -14,7 +14,7 @@ Work through this list for every release of a sandboxed plugin. Each step is exp
 
 ## Where to run the commands
 
-Change directory into the sandboxed plugin package with `cd packages/emdash-plugin-sandboxed-example`. All of the commands should be run from this directory.
+Change directory into the sandboxed plugin package with `cd packages/emdash-plugin-media-rotation-listing`. All of the commands should be run from this directory.
 
 The `emdash-plugin` command reads `emdash-plugin.jsonc` from the current directory.
 

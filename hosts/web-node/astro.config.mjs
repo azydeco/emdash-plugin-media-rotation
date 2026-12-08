@@ -1,7 +1,7 @@
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { examplePlugin } from "@azydeco/emdash-plugin-media-rotation";
-import sandboxedPlugin from "@example/emdash-plugin-example-listing";
+import sandboxedPlugin from "@azydeco/emdash-plugin-media-rotation-listing";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
