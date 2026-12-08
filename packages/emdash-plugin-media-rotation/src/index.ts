@@ -12,7 +12,7 @@ export function examplePlugin(
 ): PluginDescriptor<ExamplePluginOptions> {
 	return {
 		id: "emdash-plugin-media-rotation",
-		version: "0.1.0",
+		version: "0.2.0",
 		format: "native",
 		entrypoint: "@azydeco/emdash-plugin-media-rotation",
 		adminEntry: "@azydeco/emdash-plugin-media-rotation/admin",
@@ -49,7 +49,7 @@ function determinePriority(rule1: MediaRotationRule, rule2: MediaRotationRule) {
 export function createPlugin(_options: ExamplePluginOptions = {}) {
 	return definePlugin({
 		id: "emdash-plugin-media-rotation",
-		version: "0.1.0",
+		version: "0.2.0",
 		capabilities: ["media:read", "content:read", "hooks.page-fragments:register"],
 		hooks: {
 			"plugin:install": async (_event, ctx) => {
