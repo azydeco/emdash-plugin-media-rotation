@@ -14,7 +14,11 @@ Work through this list for every release of a sandboxed plugin. Each step is exp
 
 ## Where to run the commands
 
-Change directory into the sandboxed plugin package with `cd packages/emdash-plugin-media-rotation-listing`. All of the commands should be run from this directory.
+Change directory into the sandboxed plugin. **Every command must be run from the sandboxed plugin directory**, not the repo root:
+
+```bash
+cd packages/emdash-plugin-media-rotation-listing
+```
 
 The `emdash-plugin` command reads `emdash-plugin.jsonc` from the current directory.
 
