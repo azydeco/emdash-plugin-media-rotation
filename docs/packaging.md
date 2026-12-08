@@ -3,11 +3,11 @@
 Work through this list for every release. Each step is explained in more detail below.
 
 - [ ] The release changes are merged to `main`. Your local `main` is checked out, clean, and up to date with `origin`, because `pnpm publish` refuses to publish from any other state (see [Git checks](#git-checks)).
-- [ ] `version` is bumped in `emdash-plugin-native-example/package.json`. npm versions are immutable, so every publish needs a new version, including a docs-only change: the README ships in the tarball. Use a patch bump for fixes and docs, and a minor bump for new features. The package is pre-1.0, so a breaking change is also a minor bump.
-- [ ] `version` in `emdash-plugin-native-example/src/index.ts` matches the new `version`. It is the version the plugin reports to EmDash, and it isn't derived from `package.json`.
+- [ ] `version` is bumped in `emdash-plugin-media-rotation/package.json`. npm versions are immutable, so every publish needs a new version, including a docs-only change: the README ships in the tarball. Use a patch bump for fixes and docs, and a minor bump for new features. The package is pre-1.0, so a breaking change is also a minor bump.
+- [ ] `version` in `emdash-plugin-media-rotation/src/index.ts` matches the new `version`. It is the version the plugin reports to EmDash, and it isn't derived from `package.json`.
 - [ ] `peerDependencies` in the plugin's `package.json` still match the `emdash`, `@emdash-cms/admin` and `astro` versions pinned in the root `pnpm-workspace.yaml` catalog.
-- [ ] `emdash-plugin-native-example/CHANGELOG.md` exists and has a section for the new version, dated with the release day, and a matching link reference at the bottom of the file. It ships in the tarball, so write it before publishing.
-- [ ] `emdash-plugin-native-example/README.md` covers any user-facing change. npm displays this README as the package page.
+- [ ] `emdash-plugin-media-rotation/CHANGELOG.md` exists and has a section for the new version, dated with the release day, and a matching link reference at the bottom of the file. It ships in the tarball, so write it before publishing.
+- [ ] `emdash-plugin-media-rotation/README.md` covers any user-facing change. npm displays this README as the package page.
 - [ ] `pnpm test` and `pnpm format` pass. Run them from the repo root.
 - [ ] The tarball preview lists only the expected files, and `catalog:` has resolved to real ranges (see [Preview the tarball](#preview-the-tarball)).
 - [ ] `pnpm whoami` prints your npm username. `pnpm publish --dry-run` never contacts the registry, so it can't catch a missing or expired login.
@@ -18,19 +18,19 @@ Work through this list for every release. Each step is explained in more detail 
 Unless a step says otherwise, **run every command in this guide from the plugin package directory**, not from the repo root:
 
 ```bash
-cd packages/emdash-plugin-native-example   # starting from the repo root
+cd packages/emdash-plugin-media-rotation   # starting from the repo root
 ```
   
 `pnpm pack` and `pnpm publish` act on the package in the current directory. From the repo root, they would pack the private workspace root (`emdash-plugin-shell`) instead of the plugin. If you'd rather stay in the repo root, give each command the package directory with `-C`:
 
 ```bash
-pnpm -C packages/emdash-plugin-native-example pack --dry-run
-pnpm -C packages/emdash-plugin-native-example publish
+pnpm -C packages/emdash-plugin-media-rotation pack --dry-run
+pnpm -C packages/emdash-plugin-media-rotation publish
 ```
 
 ## Public repository
 
-The native plugin is developed under `packages/emdash-plugin-native-example` in the [azydeco/emdash-plugin-shell](https://github.com/azydeco/emdash-plugin-shell) monorepo and published to npm from that directory with `pnpm publish`. The `repository.directory` field in `package.json` points npm's UI at the subfolder. There is no separate mirror repository and no CI publish workflow, so publishing is a manual step that a maintainer runs.
+The native plugin is developed under `packages/emdash-plugin-media-rotation` in the [azydeco/emdash-plugin-media-rotation](https://github.com/azydeco/emdash-plugin-media-rotation) monorepo and published to npm from that directory with `pnpm publish`. The `repository.directory` field in `package.json` points npm's UI at the subfolder. There is no separate mirror repository and no CI publish workflow, so publishing is a manual step that a maintainer runs.
 
 ## Packaging and publishing a release
 
@@ -50,7 +50,7 @@ Do this if you haven't published from this machine before:
 
 ### Preview the tarball
 
-Always preview the tarball before publishing. This step never touches the registry. Run it from `emdash-plugin-native-example`:
+Always preview the tarball before publishing. This step never touches the registry. Run it from `emdash-plugin-media-rotation`:
 
 ```bash
 pnpm pack --dry-run
@@ -65,8 +65,8 @@ To inspect the exact file list and the resolved manifest:
 ```bash
 pnpm pack --dry-run --json                  # file list, machine-readable; writes nothing
 pnpm pack --pack-destination /tmp           # writes the real .tgz outside the repo
-tar -xOzf /tmp/azydeco-emdash-plugin-native-example-<version>.tgz package/package.json
-rm /tmp/azydeco-emdash-plugin-native-example-<version>.tgz
+tar -xOzf /tmp/azydeco-emdash-plugin-media-rotation-<version>.tgz package/package.json
+rm /tmp/azydeco-emdash-plugin-media-rotation-<version>.tgz
 ```
 
 Without `--pack-destination`, `pnpm pack` writes the `.tgz` into the package directory. Delete it so it doesn't end up in a commit.
@@ -83,7 +83,7 @@ Publish from an up-to-date `main` after the release PR is merged. `--no-git-chec
 
 ### Publish
 
-Run this from `packages/emdash-plugin-native-example`:
+Run this from `packages/emdash-plugin-media-rotation`:
 
 ```bash
 pnpm whoami              # confirms you're logged in to npm
