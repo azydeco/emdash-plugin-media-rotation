@@ -13,8 +13,8 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/azydeco/emdash-plugin-shell.git",
-		"directory": "packages/emdash-plugin-native-example"
+		"url": "git+https://github.com/azydeco/emdash-plugin-media-rotation.git",
+		"directory": "packages/emdash-plugin-media-rotation"
 	},
 	"files": [
 		"CHANGELOG.md",
@@ -45,6 +45,7 @@
 		"react-dom": "catalog:"
 	},
 	"devDependencies": {
+		"@cloudflare/kumo": "2.19.1",
 		"@emdash-cms/admin": "catalog:",
 		"@emdash-cms/plugin-cli": "catalog:",
 		"@types/react": "^19.0.0",
@@ -52,8 +53,7 @@
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"tsdown": "^0.20.0",
-		"typescript": "^5.9.0",
-		"@cloudflare/kumo": "2.19.1"
+		"typescript": "^5.9.0"
 	},
 	"peerDependencies": {
 		"@cloudflare/kumo": "2.19.1",
