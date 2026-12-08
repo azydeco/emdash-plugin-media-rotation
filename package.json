@@ -1,5 +1,5 @@
 {
-	"name": "@azydeco/emdash-plugin-media-rotation",
+	"name": "emdash-plugin-media-rotation",
 	"version": "1.0.0",
 	"description": "pnpm workspace for Azydeco EmDash Media Rotation plugins",
 	"keywords": [
@@ -15,7 +15,7 @@
 		"schedule"
 	],
 	"license": "MIT",
-	"author": "Nik Butler",
+	"author": "Azydeco",
 	"type": "commonjs",
 	"main": "index.js",
 	"scripts": {
