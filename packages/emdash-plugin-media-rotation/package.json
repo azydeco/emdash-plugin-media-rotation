@@ -1,6 +1,6 @@
 {
 	"name": "@azydeco/emdash-plugin-media-rotation",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Dynamic media schedule replacement plugin for Emdash CMS",
 	"keywords": [
 		"astro",
@@ -26,10 +26,7 @@
 	"type": "module",
 	"main": "./dist/index.mjs",
 	"exports": {
-		".": {
-			"types": "./dist/index.d.mts",
-			"import": "./dist/index.mjs"
-		},
+		".": "./src/index.ts",
 		"./admin": "./src/admin/index.tsx"
 	},
 	"publishConfig": {
