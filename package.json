@@ -1,8 +1,19 @@
 {
-	"name": "emdash-plugin-shell",
+	"name": "@azydeco/emdash-plugin-media-rotation",
 	"version": "1.0.0",
-	"description": "pnpm workspace for Azydeco EmDash example plugins",
-	"keywords": [],
+	"description": "pnpm workspace for Azydeco EmDash Media Rotation plugins",
+	"keywords": [
+		"astro",
+		"azydeco",
+		"cms",
+		"emdash",
+		"emdash-plugin",
+		"media",
+		"native",
+		"replace",
+		"rotation",
+		"schedule"
+	],
 	"license": "MIT",
 	"author": "Nik Butler",
 	"type": "commonjs",
