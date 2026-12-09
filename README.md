@@ -4,8 +4,8 @@ A pnpm workspace containing four packages:
 
 - **[`hosts/web-cloudflare`](hosts/web-cloudflare/README.md)** — The Emdash template site that is run locally for testing the plugin.
 - **[`hosts/web-node`](hosts/web-node/README.md)** — The same Emdash template site on the Node adapter.
-- **[`packages/emdash-plugin-media-rotation`](packages/emdash-plugin-media-rotation/)** - @azydeco/emdash-plugin-media-rotation, the native emdash plugin developed in this repository.
-- **[`packages/emdash-plugin-media-rotation-listing`](packages/emdash-plugin-media-rotation-listing/)** - @azydeco/emdash-plugin-media-rotation-listing, the sandboxed emdash plugin that exists to give the native plugin a listing in the Emdash Plugin Registry.
+- **[`packages/emdash-plugin-media-rotation`](packages/emdash-plugin-media-rotation/README.md)** - @azydeco/emdash-plugin-media-rotation, the native emdash plugin developed in this repository.
+- **[`packages/emdash-plugin-media-rotation-listing`](packages/emdash-plugin-media-rotation-listing/README.md)** - @azydeco/emdash-plugin-media-rotation-listing, the sandboxed emdash plugin that exists to give the native plugin a listing in the Emdash Plugin Registry.
 
 ## Requirements
 
